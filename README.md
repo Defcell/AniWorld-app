@@ -1,6 +1,6 @@
 # AniWorld App
 
-![AniWorld App für TV und Android](docs/bilder/banner.png)
+![AniWorld App für TV und Android](docs/bilder/banner.png?v=3)
 
 [![Version](https://img.shields.io/github/v/release/Defcell/AniWorld-app?include_prereleases&label=Version)](https://github.com/Defcell/AniWorld-app/releases)
 [![GitHub Release-Downloads](https://img.shields.io/github/downloads/Defcell/AniWorld-app/total?label=Downloads&color=2ea44f)](https://github.com/Defcell/AniWorld-app/releases)
@@ -53,13 +53,13 @@ Entscheidend ist die vom Betriebssystem unterstützte ABI. Fire-TV-Geräte mit V
 
 | armeabi-v7a | arm64-v8a | WebView |
 | --- | --- | --- |
-| [![TV · armeabi-v7a](docs/bilder/tv-armeabi-v7a.png?v=2)](docs/apps/tv-armeabi-v7a.md) | [![TV · arm64-v8a](docs/bilder/tv-arm64-v8a.png?v=2)](docs/apps/tv-arm64-v8a.md) | [![TV · WebView](docs/bilder/tv-webview.png)](docs/apps/tv-webview.md) |
+| [![TV · armeabi-v7a](docs/bilder/tv-armeabi-v7a.png?v=3)](docs/apps/tv-armeabi-v7a.md) | [![TV · arm64-v8a](docs/bilder/tv-arm64-v8a.png?v=3)](docs/apps/tv-arm64-v8a.md) | [![TV · WebView](docs/bilder/tv-webview.png?v=3)](docs/apps/tv-webview.md) |
 
 ### Smartphone-Ausgaben
 
 | armeabi-v7a | arm64-v8a |
 | --- | --- |
-| [![Android · armeabi-v7a](docs/bilder/android-armeabi-v7a.png?v=2)](docs/apps/android-armeabi-v7a.md) | [![Android · arm64-v8a](docs/bilder/android-arm64-v8a.png?v=2)](docs/apps/android-arm64-v8a.md) |
+| [![Android · armeabi-v7a](docs/bilder/android-armeabi-v7a.png?v=3)](docs/apps/android-armeabi-v7a.md) | [![Android · arm64-v8a](docs/bilder/android-arm64-v8a.png?v=3)](docs/apps/android-arm64-v8a.md) |
 
 ## Hilfe
 
