@@ -1,6 +1,6 @@
 # AniWorld für TV · WebView
 
-![TV · WebView](../bilder/tv-webview.png)
+![TV · WebView](../bilder/tv-webview.png?v=3)
 
 Die besonders kleine TV-Ausgabe verwendet den bereits vorhandenen Browser des Systems. Du bedienst sie mit der Fernbedienung und einem dauerhaft aktiven Mauszeiger mit drei Geschwindigkeiten.
 
