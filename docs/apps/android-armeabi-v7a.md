@@ -1,13 +1,13 @@
 # AniWorld für Android-Smartphones · armeabi-v7a
 
-![Android · armeabi-v7a](../bilder/android-armeabi-v7a.png)
+![Android · armeabi-v7a](../bilder/android-armeabi-v7a.png?v=2)
 
-Die Smartphone-Ausgabe für Android 15 und neuer mit Unterstützung für armeabi-v7a. Bediene die Website per Touch im Hoch- und Querformat. uBlock Origin ist dauerhaft aktiviert.
+Die Smartphone-Ausgabe für Android 15 und neuer mit Unterstützung für armeabi-v7a. Bediene die Website per Touch im Hoch- und Querformat. Der Werbefilter ist dauerhaft aktiviert.
 
-Diese Ausgabe verwendet GeckoView, die Browser-Engine von Firefox, und ist auf flüssige Bedienung ausgelegt. Das originale uBlock Origin bietet einen umfassenderen Werbeschutz als der eingebaute Filter der WebView-Ausgabe.
+Diese Ausgabe verwendet GeckoView, die Browser-Engine von Firefox, und ist auf flüssige Bedienung ausgelegt. Der integrierte Werbefilter bietet einen umfassenderen Werbeschutz als der eingebaute Filter der WebView-Ausgabe.
 
 - **Benötigt:** Android 15+, Unterstützung für armeabi-v7a.
-- **Grundlage:** GeckoView von Mozilla und originales uBlock Origin.
+- **Grundlage:** GeckoView von Mozilla mit integriertem Werbefilter.
 - **Datei:** `AniWorld-Android-armeabi-v7a.apk`
 
 Mit Vollbildunterstützung, Zurück und Start. Geräte mit ausschließlicher Unterstützung für `arm64-v8a` benötigen die entsprechende Ausgabe.
