@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ubo_name">uBlock Origin</string>
+    <string name="ubo_preparing">uBlock Origin wird gerade vorbereitet.</string>
+    <string name="ubo_unavailable">uBlock Origin konnte gerade nicht umgeschaltet werden.</string>
+</resources>
