@@ -12,4 +12,10 @@ Die WebView-Ausgabe ist die kompaktere, einfachere Variante. Ihr eingebauter Eas
 
 Eine APK für unterstützte Geräte mit armeabi-v7a oder arm64-v8a. Mit Vollbildunterstützung. Die Videowiedergabe hängt hier besonders von der System-WebView des Geräts ab.
 
+## Beispielansicht
+
+AniWorld-Website im Browser, im TV-Format.
+
+![Beispielansicht der AniWorld-Website im TV-Format](../bilder/app-tv.png)
+
 [Installieren](../installation.md) · [Alle Ausgaben](../../README.md)

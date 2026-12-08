@@ -12,4 +12,10 @@ Diese Ausgabe verwendet GeckoView, die Browser-Engine von Firefox, und ist auf f
 
 Mit Vollbildunterstützung. Das Betriebssystem muss `arm64-v8a` unterstützen.
 
+## Beispielansicht
+
+AniWorld-Website im Browser, im TV-Format.
+
+![Beispielansicht der AniWorld-Website im TV-Format](../bilder/app-tv.png)
+
 [Installieren](../installation.md) · [Alle Ausgaben](../../README.md)

@@ -12,4 +12,10 @@ Diese Ausgabe verwendet GeckoView, die Browser-Engine von Firefox, und ist auf f
 
 Mit Vollbildunterstützung, Zurück und Start. Geräte mit ausschließlicher Unterstützung für `arm64-v8a` benötigen die entsprechende Ausgabe.
 
+## Beispielansicht
+
+AniWorld-Website im Browser, im Smartphone-Format.
+
+<a href="../bilder/app-android.png"><img src="../bilder/app-android.png" width="260" alt="Beispielansicht der AniWorld-Website im Smartphone-Format"></a>
+
 [Installieren](../installation.md) · [Alle Ausgaben](../../README.md)
