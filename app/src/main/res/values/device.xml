@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="mobile_layout">false</bool>
+    <string name="navigate_back">Zurück</string>
+    <string name="navigate_start">Start</string>
+</resources>
