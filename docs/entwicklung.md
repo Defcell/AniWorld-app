@@ -8,7 +8,7 @@ app/src/
   firetv32/   Launcher-Konfiguration für den armeabi-v7a-TV-Build
   firetv64/   Launcher-Konfiguration für den arm64-v8a-TV-Build
   webview/    Launcher-Konfiguration für die WebView-Ausgabe
-  mobile/     Gemeinsame Ressourcen beider Handy-Builds
+  mobile/     Gemeinsame Ressourcen beider Smartphone-Builds
 app/build.gradle
 build.gradle
 settings.gradle
@@ -20,7 +20,7 @@ tests/
 
 ## Bauen
 
-Vorausgesetzt sind JDK 21, Android SDK Platform 37.2 und Build-Tools 37.0.0. Setze `JAVA_HOME` und `ANDROID_HOME` für deine Installation. Beide Handy-Ausgaben haben Android 15 / API 35 als Mindestversion und API 37 als Zielversion. `AniWorld-Android-armeabi-v7a.apk` enthält armeabi-v7a, `AniWorld-Android-arm64-v8a.apk` enthält arm64-v8a.
+Vorausgesetzt sind JDK 21, Android SDK Platform 37.2 und Build-Tools 37.0.0. Setze `JAVA_HOME` und `ANDROID_HOME` für deine Installation. Beide Smartphone-Ausgaben haben Android 15 / API 35 als Mindestversion und API 37 als Zielversion. `AniWorld-Android-armeabi-v7a.apk` enthält armeabi-v7a, `AniWorld-Android-arm64-v8a.apk` enthält arm64-v8a.
 
 ```sh
 ./gradlew :app:assembleFiretv32Debug
