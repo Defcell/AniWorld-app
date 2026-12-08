@@ -3,7 +3,7 @@
 
 Lade die passende APK aus den GitHub Releases oder dem bereitgestellten Downloadordner herunter.
 
-- Auf dem Handy öffnest du die APK und erlaubst dem verwendeten Browser oder Dateimanager bei Bedarf **Unbekannte Apps installieren**.
+- Auf dem Smartphone öffnest du die APK und erlaubst dem verwendeten Browser oder Dateimanager bei Bedarf **Unbekannte Apps installieren**.
 - Auf Fire TV und Android TV kannst du über ADB installieren. Verbinde Computer und Fernseher mit demselben Netzwerk, aktiviere auf dem Fernseher ADB-Debugging und bestätige die Verbindungsanfrage.
 
 ```sh
