@@ -68,6 +68,7 @@ public final class GeckoActivity extends Activity {
     private Runnable clearMobileBack;
     private LinearLayout mobileToolbar;
     private final List<Button> mobileButtons = new ArrayList<>();
+    private AppUpdates updates;
     private int inputGeneration;
 
     @Override
@@ -77,6 +78,7 @@ public final class GeckoActivity extends Activity {
         restoredState = saved == null ? null : saved.getParcelable(BROWSER_STATE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         buildView();
+        updates = new AppUpdates(this, () -> startup.getVisibility() != View.VISIBLE && (current == null || !current.fullscreen));
         hideSystemBars();
         prompts = new GeckoPrompts(this);
         if (mobileLayout && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -442,6 +444,9 @@ public final class GeckoActivity extends Activity {
                             case TvSettingsDialog.RELOAD:
                                 reload();
                                 break;
+                            case TvSettingsDialog.CHECK_UPDATES:
+                                updates.check(true);
+                                break;
                             case TvSettingsDialog.OPEN_BROWSER:
                                 openInBrowser(current.url);
                                 break;
@@ -632,13 +637,21 @@ public final class GeckoActivity extends Activity {
 
     @Override
     protected void onPause() {
+        if (updates != null) updates.pause();
         pointer.stopMotion();
         super.onPause();
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        if (updates != null) updates.resume();
+    }
+
+    @Override
     protected void onDestroy() {
         destroyed = true;
+        if (updates != null) updates.close();
         if (clearMobileBack != null) {
             clearMobileBack.run();
         }
