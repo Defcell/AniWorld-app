@@ -7,11 +7,11 @@ body:
     attributes:
       label: Welche Ausgabe?
       options:
-        - TV · 32 Bit
-        - TV · 64 Bit
+        - TV · armeabi-v7a
+        - TV · arm64-v8a
         - TV · WebView
-        - Android-Handy · 32 Bit
-        - Android-Handy · 64 Bit
+        - Android-Handy · armeabi-v7a
+        - Android-Handy · arm64-v8a
     validations:
       required: true
   - type: input
