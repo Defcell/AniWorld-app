@@ -3,11 +3,12 @@
 ![AniWorld App für TV und Android](docs/bilder/banner.png)
 
 [![Version](https://img.shields.io/github/v/release/Defcell/AniWorld-app?include_prereleases&label=Version)](https://github.com/Defcell/AniWorld-app/releases)
+[![Lizenz](https://img.shields.io/github/license/Defcell/AniWorld-app)](LICENSE)
 ![Plattformen](https://img.shields.io/badge/Plattformen-TV%20%26%20Android-1f6feb)
 [![Issues](https://img.shields.io/github/issues/Defcell/AniWorld-app)](https://github.com/Defcell/AniWorld-app/issues)
 [![Stars](https://img.shields.io/github/stars/Defcell/AniWorld-app)](https://github.com/Defcell/AniWorld-app/stargazers)
 
-AniWorld auf **Fire TV, Android TV und Android-Handys**. Mit Bedienung per Fernbedienung oder Touch, Vollbildunterstützung und Werbefilter.
+AniWorld auf **Fire TV, Android TV und Android-Smartphones**. Mit Bedienung per Fernbedienung oder Touch, Vollbildunterstützung und Werbefilter.
 
 [Downloads](#downloads) · [Installation](#installation) · [Funktionen](#funktionen) · [Hilfe](#hilfe)
 
@@ -22,7 +23,7 @@ Auf Fire TV und Android TV kannst du die APK auch über ADB installieren. Die [I
 ## Funktionen
 
 - **TV:** Fernbedienungssteuerung mit dauerhaft aktivem Mauszeiger und drei Geschwindigkeiten.
-- **Handy:** Touch-Bedienung im Hoch- und Querformat, Zurück und Start.
+- **Smartphone:** Touch-Bedienung im Hoch- und Querformat, Zurück und Start.
 - **Werbefilter:** uBlock Origin in den GeckoView-Ausgaben, EasyList-Filter in der WebView-Ausgabe.
 - **Vollbild:** Unterstützung für die Videoplayer der Website.
 
@@ -35,8 +36,8 @@ Auf Fire TV und Android TV kannst du die APK auch über ADB installieren. Die [I
 | [TV · armeabi-v7a](docs/apps/tv-armeabi-v7a.md) | Fire OS 7+ oder Android TV 8+, Unterstützung für armeabi-v7a | GeckoView und uBlock Origin | `AniWorld-FireTV-armeabi-v7a.apk` |
 | [TV · arm64-v8a](docs/apps/tv-arm64-v8a.md) | Fire OS 7+ oder Android TV 8+, Unterstützung für arm64-v8a | GeckoView und uBlock Origin | `AniWorld-FireTV-arm64-v8a.apk` |
 | [TV · WebView](docs/apps/tv-webview.md) | Android 6+ oder entsprechendes Fire OS mit System-WebView | System-WebView und EasyList | `AniWorld-WebView.apk` |
-| [Handy · armeabi-v7a](docs/apps/android-armeabi-v7a.md) | Android 15+, Unterstützung für armeabi-v7a | GeckoView und uBlock Origin | `AniWorld-Android-armeabi-v7a.apk` |
-| [Handy · arm64-v8a](docs/apps/android-arm64-v8a.md) | Android 15+, Unterstützung für arm64-v8a | GeckoView und uBlock Origin | `AniWorld-Android-arm64-v8a.apk` |
+| [Smartphone · armeabi-v7a](docs/apps/android-armeabi-v7a.md) | Android 15+, Unterstützung für armeabi-v7a | GeckoView und uBlock Origin | `AniWorld-Android-armeabi-v7a.apk` |
+| [Smartphone · arm64-v8a](docs/apps/android-arm64-v8a.md) | Android 15+, Unterstützung für arm64-v8a | GeckoView und uBlock Origin | `AniWorld-Android-arm64-v8a.apk` |
 
 Entscheidend ist die vom Betriebssystem unterstützte ABI. Fire-TV-Geräte mit Vega OS unterstützen diese Android-APKs nicht.
 
@@ -46,7 +47,7 @@ Entscheidend ist die vom Betriebssystem unterstützte ABI. Fire-TV-Geräte mit V
 | --- | --- | --- |
 | [![TV · armeabi-v7a](docs/bilder/tv-armeabi-v7a.png)](docs/apps/tv-armeabi-v7a.md) | [![TV · arm64-v8a](docs/bilder/tv-arm64-v8a.png)](docs/apps/tv-arm64-v8a.md) | [![TV · WebView](docs/bilder/tv-webview.png)](docs/apps/tv-webview.md) |
 
-### Handy-Ausgaben
+### Smartphone-Ausgaben
 
 | armeabi-v7a | arm64-v8a |
 | --- | --- |
@@ -59,3 +60,7 @@ Bei Problemen bitte ein [Issue erstellen](https://github.com/Defcell/AniWorld-ap
 [Installation](docs/installation.md) · [Entwicklung](docs/entwicklung.md) · [Drittanbieter und Lizenzen](docs/drittanbieter.md)
 
 Die App ist ein inoffizieller Client für die Live-Website. Internetverbindung erforderlich. Die Verfügbarkeit von Seiten und Videos hängt von externen Anbietern und dem Gerät ab.
+
+## Lizenz
+
+Der eigene App-Code steht unter der [MIT-Lizenz](LICENSE). Für eingebundene Komponenten und fremde Grafiken gelten die jeweiligen [Drittanbieterhinweise](docs/drittanbieter.md).
