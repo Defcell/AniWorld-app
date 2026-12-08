@@ -4,11 +4,10 @@
 
 [![Version](https://img.shields.io/github/v/release/Defcell/AniWorld-app?include_prereleases&label=Version)](https://github.com/Defcell/AniWorld-app/releases)
 [![GitHub Release-Downloads](https://img.shields.io/github/downloads/Defcell/AniWorld-app/total?label=Downloads&color=2ea44f)](https://github.com/Defcell/AniWorld-app/releases)
-[![Lizenz](https://img.shields.io/github/license/Defcell/AniWorld-app)](LICENSE)
 ![Plattformen](https://img.shields.io/badge/Plattformen-TV%20%26%20Android-1f6feb)
 [![Issues](https://img.shields.io/github/issues/Defcell/AniWorld-app)](https://github.com/Defcell/AniWorld-app/issues)
 [![Stars](https://img.shields.io/github/stars/Defcell/AniWorld-app)](https://github.com/Defcell/AniWorld-app/stargazers)
-[![Telegram](https://img.shields.io/badge/Telegram-AniWorld%20App-26A5E4?logo=telegram&logoColor=white)](https://t.me/aniworld_app)
+[![Telegram](https://img.shields.io/badge/Telegram-DefceLL-26A5E4?logo=telegram&logoColor=white)](https://t.me/aniworld_app)
 
 AniWorld auf **Fire TV, Android TV und Android-Smartphones**. Mit Bedienung per Fernbedienung oder Touch, Vollbildunterstützung und Werbefilter.
 
