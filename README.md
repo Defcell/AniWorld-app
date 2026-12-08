@@ -51,13 +51,15 @@ Die tatsächliche Leistung hängt vom Gerät, dem Videoanbieter und der Verbindu
 
 **Version 1.0.2** · [Alle Release-Dateien](https://github.com/Defcell/AniWorld-app/releases)
 
-| Ausgabe | Voraussetzung | Grundlage | APK |
-| --- | --- | --- | --- |
-| [TV · armeabi-v7a](docs/apps/tv-armeabi-v7a.md) | Fire OS 7+ oder Android TV 8+, Unterstützung für armeabi-v7a | GeckoView und Werbefilter | `AniWorld-FireTV-armeabi-v7a.apk` |
-| [TV · arm64-v8a](docs/apps/tv-arm64-v8a.md) | Fire OS 7+ oder Android TV 8+, Unterstützung für arm64-v8a | GeckoView und Werbefilter | `AniWorld-FireTV-arm64-v8a.apk` |
-| [TV · WebView](docs/apps/tv-webview.md) | Android 6+ oder entsprechendes Fire OS mit System-WebView | System-WebView und EasyList | `AniWorld-WebView.apk` |
-| [Smartphone · armeabi-v7a](docs/apps/android-armeabi-v7a.md) | Android 15+, Unterstützung für armeabi-v7a | GeckoView und Werbefilter | `AniWorld-Android-armeabi-v7a.apk` |
-| [Smartphone · arm64-v8a](docs/apps/android-arm64-v8a.md) | Android 15+, Unterstützung für arm64-v8a | GeckoView und Werbefilter | `AniWorld-Android-arm64-v8a.apk` |
+| APK herunterladen | Für welches Gerät? |
+| --- | --- |
+| [AniWorld-WebView.apk](https://github.com/Defcell/AniWorld-app/releases/download/v1.0.2/AniWorld-WebView.apk) | Eine APK für unterstützte Fire-TV- und Android-TV-Geräte mit beiden ARM-Architekturen. Besonders kleiner Download. Android 6+ oder entsprechendes Fire OS. |
+| [AniWorld-FireTV-armeabi-v7a.apk](https://github.com/Defcell/AniWorld-app/releases/download/v1.0.2/AniWorld-FireTV-armeabi-v7a.apk) | Für Fire-TV-Sticks und TV-Boxen mit armeabi-v7a. Kleinerer Firefox-Download. Fire OS 7+ oder Android TV 8+. |
+| [AniWorld-FireTV-arm64-v8a.apk](https://github.com/Defcell/AniWorld-app/releases/download/v1.0.2/AniWorld-FireTV-arm64-v8a.apk) | Für TV-Geräte mit arm64-v8a-Betriebssystem. Fire OS 7+ oder Android TV 8+. |
+| [AniWorld-Android-armeabi-v7a.apk](https://github.com/Defcell/AniWorld-app/releases/download/v1.0.2/AniWorld-Android-armeabi-v7a.apk) | Für Android-Smartphones mit armeabi-v7a-Unterstützung. Kleinerer Download. Android 15 und neuer. |
+| [AniWorld-Android-arm64-v8a.apk](https://github.com/Defcell/AniWorld-app/releases/download/v1.0.2/AniWorld-Android-arm64-v8a.apk) | Für aktuelle Android-Smartphones mit arm64-v8a. Android 15 und neuer. |
+
+**Fire TV mit Downloader:** Verwende den direkten Downloadlink der gewünschten TV-APK in der Downloader-App.
 
 Entscheidend ist die vom Betriebssystem unterstützte ABI. Fire-TV-Geräte mit Vega OS unterstützen diese Android-APKs nicht.
 
