@@ -27,6 +27,13 @@ Auf Fire TV und Android TV kannst du die APK auch über ADB installieren. Die [I
 - **Werbefilter:** uBlock Origin in den GeckoView-Ausgaben, EasyList-Filter in der WebView-Ausgabe.
 - **Vollbild:** Unterstützung für die Videoplayer der Website.
 
+## Welche Ausgabe passt zu mir?
+
+- **Firefox / GeckoView:** auf flüssige Bedienung ausgelegt, mit eigener Browser-Engine und dem umfassenderen Werbeschutz von uBlock Origin.
+- **WebView:** die kompakte, einfachere TV-Ausgabe. Sie nutzt den Systembrowser und einen Werbefilter mit geringerem Funktionsumfang.
+
+Die tatsächliche Leistung hängt vom Gerät, dem Videoanbieter und der Verbindung ab.
+
 ## Downloads
 
 **Version 1.0.1** · [Alle Release-Dateien](https://github.com/Defcell/AniWorld-app/releases)
