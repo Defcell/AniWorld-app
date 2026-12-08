@@ -4,7 +4,7 @@
 ```text
 app/src/
   main/       Gemeinsame Ressourcen, TV-WebView und Filter
-  gecko/      Gemeinsamer GeckoView-Code, uBlock Origin und Browser-Erweiterung
+  gecko/      Gemeinsamer GeckoView-Code und Browser-Erweiterungen
   firetv32/   Launcher-Konfiguration für den armeabi-v7a-TV-Build
   firetv64/   Launcher-Konfiguration für den arm64-v8a-TV-Build
   webview/    Launcher-Konfiguration für die WebView-Ausgabe
