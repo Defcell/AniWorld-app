@@ -33,30 +33,35 @@ android {
         applicationId 'de.aniworld.tv'
         minSdk 23
         targetSdk 34
-        versionCode 7
-        versionName '1.0.1'
+        versionCode 8
+        versionName '1.0.2'
+        manifestPlaceholders.updateVariant = 'webview'
         manifestPlaceholders.launchActivity = 'de.aniworld.tv.MainActivity'
         manifestPlaceholders.screenOrientation = 'landscape'
     }
 
+    buildFeatures { buildConfig true }
     flavorDimensions += 'engine'
     productFlavors {
         webview {
             dimension 'engine'
         }
         firetv32 {
+            manifestPlaceholders.updateVariant = 'firetv32'
             dimension 'engine'
             minSdk 26
             manifestPlaceholders.launchActivity = 'de.aniworld.tv.GeckoActivity'
             ndk { abiFilters.add('armeabi-v7a') }
         }
         firetv64 {
+            manifestPlaceholders.updateVariant = 'firetv64'
             dimension 'engine'
             minSdk 26
             manifestPlaceholders.launchActivity = 'de.aniworld.tv.GeckoActivity'
             ndk { abiFilters.add('arm64-v8a') }
         }
         mobile32 {
+            manifestPlaceholders.updateVariant = 'mobile32'
             dimension 'engine'
             applicationId 'de.aniworld.mobile'
             minSdk 35
@@ -66,6 +71,7 @@ android {
             ndk { abiFilters.add('armeabi-v7a') }
         }
         mobile64 {
+            manifestPlaceholders.updateVariant = 'mobile64'
             dimension 'engine'
             applicationId 'de.aniworld.mobile'
             minSdk 35
@@ -88,6 +94,17 @@ android {
         getByName('mobile64').res.srcDir 'src/mobile/res'
     }
 
+    testOptions {
+        unitTests.includeAndroidResources = true
+        unitTests.all {
+            systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+            if (project.hasProperty('uiBackground')) systemProperty 'aniworld.uiBackground', project.property('uiBackground')
+            ['https.proxyHost','https.proxyPort','http.proxyHost','http.proxyPort','javax.net.ssl.trustStore'].each { key ->
+                if (System.getProperty(key) != null) systemProperty key, System.getProperty(key)
+            }
+        }
+    }
+
     packaging {
         jniLibs {
             useLegacyPackaging = true
@@ -102,6 +119,12 @@ android {
 
 androidComponents {
     onVariants(selector().all()) { variant ->
+        def abi = ['firetv32':'armeabi-v7a', 'firetv64':'arm64-v8a', 'mobile32':'armeabi-v7a', 'mobile64':'arm64-v8a'][variant.flavorName]
+        if (abi != null) {
+            ['armeabi-v7a', 'arm64-v8a', 'x86_64'].findAll { it != abi }.each { other ->
+                variant.packaging.jniLibs.excludes.add("lib/${other}/**")
+            }
+        }
         if (variant.flavorName != 'webview') {
             def assets = tasks.register("generate${variant.name.capitalize()}NavigationAsset",
                     GenerateNavigationAsset) {
@@ -115,6 +138,8 @@ androidComponents {
 }
 
 dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
     implementation 'androidx.webkit:webkit:1.12.1'
     firetv32Implementation 'org.mozilla.geckoview:geckoview:161.0.20261130185826'
     firetv64Implementation 'org.mozilla.geckoview:geckoview:161.0.20261130185826'

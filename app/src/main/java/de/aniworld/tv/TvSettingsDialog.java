@@ -29,6 +29,7 @@ final class TvSettingsDialog {
     static final int HOME = 2;
     static final int RELOAD = 3;
     static final int OPEN_BROWSER = 4;
+    static final int CHECK_UPDATES = 5;
 
     private static final int FOREGROUND = 0xfff0f5ff;
     private static final int SECONDARY = 0xffb8c5d9;
@@ -103,13 +104,15 @@ final class TvSettingsDialog {
         Button home = action(R.string.home, HOME);
         Button reload = action(R.string.reload, RELOAD);
         Button browser = action(R.string.open_in_browser, OPEN_BROWSER);
+        Button updates = action(R.string.check_updates, CHECK_UPDATES);
         addRow(panel, adBlock, 16);
         addRow(panel, speed, 6);
         addDivider(panel);
         addRow(panel, home, 0);
         addRow(panel, reload, 6);
         addRow(panel, browser, 6);
-        connectFocus(adBlock, speed, home, reload, browser);
+        addRow(panel, updates, 6);
+        connectFocus(adBlock, speed, home, reload, browser, updates);
         showPanel(panel, focusSpeed ? speed : adBlock);
     }
 

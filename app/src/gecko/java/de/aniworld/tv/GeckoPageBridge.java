@@ -34,15 +34,22 @@ final class GeckoPageBridge implements WebExtension.MessageDelegate, WebExtensio
     private WebExtension.Port currentPort;
     private int nextId;
     private boolean closed;
+    private int toolbarInset;
 
     static GeckoResult<WebExtension> install(GeckoRuntime runtime) {
         return runtime.getWebExtensionController().ensureBuiltIn(LOCATION, ADDON_ID);
     }
 
-    GeckoPageBridge(GeckoSession session, WebExtension addon) {
+    GeckoPageBridge(GeckoSession session, WebExtension addon, int toolbarInset) {
+        this.toolbarInset = toolbarInset;
         this.session = session;
         this.addon = addon;
         session.getWebExtensionController().setMessageDelegate(addon, this, NATIVE_APP);
+    }
+
+    void setToolbarInset(int value) {
+        toolbarInset = Math.max(0, Math.min(200, value));
+        call("toolbarInset", Integer.toString(toolbarInset), null);
     }
 
     void call(String action, String argument, Callback callback) {
@@ -83,6 +90,7 @@ final class GeckoPageBridge implements WebExtension.MessageDelegate, WebExtensio
         WebExtension.Port previous = currentPort;
         currentPort = port;
         port.setDelegate(this);
+        setToolbarInset(toolbarInset);
         if (previous != null) {
             previous.disconnect();
             finishPending(true);
@@ -152,6 +160,9 @@ final class GeckoPageBridge implements WebExtension.MessageDelegate, WebExtensio
 
     private static boolean allowedAction(String action, String argument) {
         switch (action) {
+            case "toolbarInset":
+                if (argument == null || !argument.matches("[0-9]{1,3}")) return false;
+                return Integer.parseInt(argument) <= 200;
             case "navigate":
                 return "up".equals(argument) || "down".equals(argument)
                         || "left".equals(argument) || "right".equals(argument);

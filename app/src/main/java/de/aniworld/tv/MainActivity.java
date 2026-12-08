@@ -72,6 +72,7 @@ public final class MainActivity extends Activity {
     private volatile boolean adBlockEnabled;
     private int inputGeneration;
     private boolean destroyed;
+    private AppUpdates updates;
 
     @Override
     public void onCreate(Bundle state) {
@@ -93,6 +94,7 @@ public final class MainActivity extends Activity {
         cursor.setActive(true);
         root.addView(cursor, fill());
         setContentView(root);
+        updates = new AppUpdates(this, () -> startupScreen.getVisibility() != View.VISIBLE && fullscreenView == null);
         hideSystemBars();
 
         Bundle browserState = state == null ? null : state.getBundle(BROWSER_STATE);
@@ -389,6 +391,9 @@ public final class MainActivity extends Activity {
                         case TvSettingsDialog.RELOAD:
                             reload();
                             break;
+                        case TvSettingsDialog.CHECK_UPDATES:
+                            updates.check(true);
+                            break;
                         case TvSettingsDialog.OPEN_BROWSER:
                             openInBrowser(currentTab().url);
                             break;
@@ -558,6 +563,7 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
+        if (updates != null) updates.pause();
         cursor.stopMotion();
         for (BrowserTab tab : tabs) {
             if (tab.web != null) {
@@ -570,6 +576,7 @@ public final class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (updates != null) updates.resume();
         for (BrowserTab tab : tabs) {
             if (tab.web != null) {
                 tab.web.onResume();
@@ -579,6 +586,7 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onStop() {
+        if (updates != null) updates.pause();
         super.onStop();
         CookieManager.getInstance().flush();
     }
@@ -586,6 +594,7 @@ public final class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         destroyed = true;
+        if (updates != null) updates.close();
         hideFullscreen();
         deliverFileSelection(null);
         for (BrowserTab tab : tabs) {

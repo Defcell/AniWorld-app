@@ -34,3 +34,14 @@ Unter Windows verwende `gradlew.bat`. Die APKs liegen jeweils in `app/build/outp
 
 Die Android-Codeprüfung läuft über die entsprechenden Aufgaben `lintFiretv32Debug`, `lintFiretv64Debug`, `lintWebviewDebug`, `lintMobile32Debug` und `lintMobile64Debug`.
 
+## Updates
+
+Ab Version 1.0.2 prüft die App veröffentlichte GitHub-Releases. Ein Release benötigt zusätzlich zu den fünf APKs die Datei `AniWorld-update.json`. Sie enthält Versionscode, Paketname, Ausgabe, Mindestversion von Android, Downloadadresse, Dateigröße und SHA-256-Prüfsumme. Der Updater prüft außerdem die APK-Signatur und die in der APK gespeicherte Ausgabe. Alle späteren Updates müssen mit dem bisherigen Schlüssel signiert sein.
+
+Die Manifestdatei wird aus den fertigen APKs erzeugt:
+
+```sh
+python tools/create_update_manifest.py /pfad/zu/den/apks --tag v1.0.2 --aapt "$ANDROID_HOME/build-tools/37.0.0/aapt" --notes "Update-Hinweise und neue Smartphone-Navigation"
+```
+
+Die Update-Prüfung lädt keine APK automatisch herunter. Erst „Installieren“ startet den Download; die abschließende Installation bestätigt der Nutzer im Android-Paketinstaller. Bereits vorhandene Versionen ohne Update-Prüfung müssen einmal manuell aktualisiert werden.
