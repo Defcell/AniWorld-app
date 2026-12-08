@@ -1,6 +1,6 @@
 # AniWorld für Android-Smartphones · arm64-v8a
 
-![Android · arm64-v8a](../bilder/android-arm64-v8a.png?v=2)
+![Android · arm64-v8a](../bilder/android-arm64-v8a.png?v=3)
 
 Die Smartphone-Ausgabe für Android 15 und neuer mit Unterstützung für arm64-v8a. Bediene die Website per Touch im Hoch- und Querformat. Der Werbefilter ist dauerhaft aktiviert.
 
