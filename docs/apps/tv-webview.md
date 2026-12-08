@@ -8,6 +8,6 @@ Die besonders kleine TV-Ausgabe verwendet den bereits vorhandenen Browser des Sy
 - **Grundlage:** System-WebView und eingebauter EasyList-Werbefilter. Kein uBlock Origin.
 - **Datei:** `AniWorld-WebView.apk`
 
-Eine APK für unterstützte 32- und 64-Bit-Geräte. Mit Vollbildunterstützung. Die Videowiedergabe hängt hier besonders von der System-WebView des Geräts ab.
+Eine APK für unterstützte Geräte mit armeabi-v7a oder arm64-v8a. Mit Vollbildunterstützung. Die Videowiedergabe hängt hier besonders von der System-WebView des Geräts ab.
 
 [Installieren](../installation.md) · [Alle Ausgaben](../../README.md)
