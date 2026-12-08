@@ -10,8 +10,8 @@ body:
         - TV · armeabi-v7a
         - TV · arm64-v8a
         - TV · WebView
-        - Android-Handy · armeabi-v7a
-        - Android-Handy · arm64-v8a
+        - Android-Smartphone · armeabi-v7a
+        - Android-Smartphone · arm64-v8a
     validations:
       required: true
   - type: input
