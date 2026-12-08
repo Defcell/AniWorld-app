@@ -11,7 +11,7 @@
 
 AniWorld auf **Fire TV, Android TV und Android-Smartphones**. Mit Bedienung per Fernbedienung oder Touch, Vollbildunterstützung und Werbefilter.
 
-[Downloads](#downloads) · [Installation](#installation) · [Funktionen](#funktionen) · [Hilfe](#hilfe)
+[Webseite](https://defcell.github.io/AniWorld-app/) · [Downloads](#downloads) · [Installation](#installation) · [Funktionen](#funktionen) · [Hilfe](#hilfe)
 
 ## Installation
 
