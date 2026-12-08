@@ -1,6 +1,6 @@
 # AniWorld für Android-Smartphones · armeabi-v7a
 
-![Android · armeabi-v7a](../bilder/android-armeabi-v7a.png?v=2)
+![Android · armeabi-v7a](../bilder/android-armeabi-v7a.png?v=3)
 
 Die Smartphone-Ausgabe für Android 15 und neuer mit Unterstützung für armeabi-v7a. Bediene die Website per Touch im Hoch- und Querformat. Der Werbefilter ist dauerhaft aktiviert.
 
