@@ -2,6 +2,8 @@
 
 Dieses Projekt ist unabhängig. Die Website und ihre Inhalte werden von externen Anbietern geladen. Die Nennung eines Produkts bedeutet keine Partnerschaft oder Empfehlung durch dessen Anbieter.
 
+Die [MIT-Lizenz](../LICENSE) gilt für den eigenen App-Code. Eingebundene Bibliotheken, Erweiterungen, Filterlisten sowie fremde Marken und Grafiken sind davon nicht erfasst. Für diese Bestandteile gelten die jeweiligen Rechte und Lizenzen ihrer Anbieter.
+
 | Bestandteil | Herkunft und Hinweise |
 | --- | --- |
 | GeckoView | Mozilla, [Projekt](https://mozilla.github.io/geckoview/), [MPL 2.0](https://www.mozilla.org/MPL/2.0/). Die verwendete Version steht in `app/build.gradle`. |
