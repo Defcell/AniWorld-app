@@ -36,7 +36,7 @@ Auf Fire TV und Android TV kannst du die APK auch über ADB installieren. Die [I
 ## Funktionen
 
 - **TV:** Fernbedienungssteuerung mit dauerhaft aktivem Mauszeiger und drei Geschwindigkeiten.
-- **Smartphone:** Touch-Bedienung im Hoch- und Querformat, Zurück und Start.
+- **Smartphone:** Touch-Bedienung im Hoch- und Querformat. Transparente Navigation mit Start, Zurück und Vorwärts, die sich beim Scrollen verkleinert.
 - **Werbefilter:** umfassender Schutz in den GeckoView-Ausgaben, EasyList-Filter in der WebView-Ausgabe.
 - **Vollbild:** Unterstützung für die Videoplayer der Website.
 
