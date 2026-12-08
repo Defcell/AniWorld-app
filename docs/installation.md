@@ -8,10 +8,10 @@ Lade die passende APK aus den GitHub Releases oder dem bereitgestellten Download
 
 ```sh
 adb connect GERAETE_IP:5555
-adb install -r AniWorld-FireTV-32bit.apk
+adb install -r AniWorld-FireTV-armeabi-v7a.apk
 ```
 
-Für die anderen Ausgaben verwende den jeweiligen Dateinamen. `adb shell getprop ro.product.cpu.abilist` zeigt die unterstützte Architektur. `arm64-v8a` unterstützt die 64-Bit-APK, `armeabi-v7a` die 32-Bit-APK. Viele Fire TV Sticks verwenden ein 32-Bit-Betriebssystem, auch mit einem 64-Bit-Prozessor. Vega-OS-Geräte können Android-APKs nicht installieren.
+Für die anderen Ausgaben verwende den jeweiligen Dateinamen. `adb shell getprop ro.product.cpu.abilist` zeigt die unterstützten ABIs. Wähle die APK mit `armeabi-v7a` oder `arm64-v8a` passend zur Ausgabe des Geräts. Die WebView-Ausgabe ist universell für unterstützte Geräte. Vega-OS-Geräte können Android-APKs nicht installieren.
 
 `Requested internal only, but not enough space` bedeutet, dass interner Speicher für die Installation fehlt. Neben der APK benötigen temporäre Installationsdateien und entpackte Browserbibliotheken Platz. Unter **Einstellungen → Anwendungen → Installierte Apps verwalten** kannst du nicht benötigte Apps entfernen oder deren Cache leeren.
 
