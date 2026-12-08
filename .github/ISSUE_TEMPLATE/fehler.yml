@@ -1,0 +1,34 @@
+name: Fehler melden
+description: Ein Problem mit einer der fünf App-Ausgaben melden.
+title: "[Fehler] "
+body:
+  - type: dropdown
+    id: ausgabe
+    attributes:
+      label: Welche Ausgabe?
+      options:
+        - TV · 32 Bit
+        - TV · 64 Bit
+        - TV · WebView
+        - Android-Handy · 32 Bit
+        - Android-Handy · 64 Bit
+    validations:
+      required: true
+  - type: input
+    id: geraet
+    attributes:
+      label: Gerät und Systemversion
+      placeholder: Zum Beispiel Gerätemodell und Android- oder Fire-OS-Version
+    validations:
+      required: true
+  - type: input
+    id: appversion
+    attributes:
+      label: App-Version
+  - type: textarea
+    id: problem
+    attributes:
+      label: Was passiert?
+      description: Beschreibe die Schritte und was stattdessen passieren sollte. Keine Zugangsdaten veröffentlichen.
+    validations:
+      required: true
