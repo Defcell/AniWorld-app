@@ -8,6 +8,7 @@
 ![Plattformen](https://img.shields.io/badge/Plattformen-TV%20%26%20Android-1f6feb)
 [![Issues](https://img.shields.io/github/issues/Defcell/AniWorld-app)](https://github.com/Defcell/AniWorld-app/issues)
 [![Stars](https://img.shields.io/github/stars/Defcell/AniWorld-app)](https://github.com/Defcell/AniWorld-app/stargazers)
+[![Telegram](https://img.shields.io/badge/Telegram-AniWorld%20App-26A5E4?logo=telegram&logoColor=white)](https://t.me/aniworld_app)
 
 AniWorld auf **Fire TV, Android TV und Android-Smartphones**. Mit Bedienung per Fernbedienung oder Touch, Vollbildunterstützung und Werbefilter.
 
@@ -49,7 +50,7 @@ Die tatsächliche Leistung hängt vom Gerät, dem Videoanbieter und der Verbindu
 
 ## Downloads
 
-**Version 1.0.1** · [Alle Release-Dateien](https://github.com/Defcell/AniWorld-app/releases)
+**Version 1.0.2** · [Alle Release-Dateien](https://github.com/Defcell/AniWorld-app/releases)
 
 | Ausgabe | Voraussetzung | Grundlage | APK |
 | --- | --- | --- | --- |
