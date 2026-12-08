@@ -1,6 +1,6 @@
 # AniWorld für Fire TV und Android TV · armeabi-v7a
 
-![TV · armeabi-v7a](../bilder/tv-armeabi-v7a.png?v=2)
+![TV · armeabi-v7a](../bilder/tv-armeabi-v7a.png?v=3)
 
 Die TV-Ausgabe für Geräte mit Unterstützung für armeabi-v7a. Steuere die Website bequem mit der Fernbedienung. Der Mauszeiger bleibt aktiv und lässt sich auf langsam, mittel oder schnell einstellen. Ein Werbefilter ist integriert.
 
