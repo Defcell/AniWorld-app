@@ -21,7 +21,6 @@ import android.view.WindowInsetsController;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 import android.widget.Button;
-import android.widget.ImageButton;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -67,9 +66,8 @@ public final class GeckoActivity extends Activity {
     private boolean mobileLayout;
     private FrameLayout root;
     private Runnable clearMobileBack;
-    private MobileDock mobileToolbar;
-    private DockBackdrop dockBackdrop;
-    private AppUpdates updates;
+    private LinearLayout mobileToolbar;
+    private final List<Button> mobileButtons = new ArrayList<>();
     private int inputGeneration;
 
     @Override
@@ -79,7 +77,6 @@ public final class GeckoActivity extends Activity {
         restoredState = saved == null ? null : saved.getParcelable(BROWSER_STATE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         buildView();
-        updates = new AppUpdates(this, () -> startup.getVisibility() != View.VISIBLE && (current == null || !current.fullscreen));
         hideSystemBars();
         prompts = new GeckoPrompts(this);
         if (mobileLayout && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -165,24 +162,24 @@ public final class GeckoActivity extends Activity {
                 return WindowInsets.CONSUMED;
             });
         }
-        FrameLayout page = new FrameLayout(this);
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
         root.addView(page, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         browser = new GeckoView(this);
         browser.setFocusable(true);
         browser.setFocusableInTouchMode(true);
         browser.coverUntilFirstPaint(BACKGROUND);
-        page.addView(browser, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        page.addView(browser, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         if (mobileLayout) {
-            mobileToolbar = new MobileDock(this, this::goHome, () -> {
-                if (current != null) backInHistory(current);
-            }, this::forwardInHistory);
-            FrameLayout.LayoutParams dock = new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, dp(84), Gravity.BOTTOM);
-            dock.bottomMargin = dp(8);
-            page.addView(mobileToolbar, dock);
-            if (Build.VERSION.SDK_INT >= 26) dockBackdrop = new DockBackdrop(browser, mobileToolbar);
+            mobileToolbar = new LinearLayout(this);
+            mobileToolbar.setBackgroundColor(0xff1a2537);
+            mobileToolbar.setPadding(dp(6), dp(4), dp(6), dp(4));
+            addMobileButton(R.string.navigate_back, () -> onBackPressed());
+            addMobileButton(R.string.navigate_start, this::goHome);
+            page.addView(mobileToolbar, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(56)));
         }
         startup = new StartupScreen(this);
         root.addView(startup, new FrameLayout.LayoutParams(
@@ -224,8 +221,6 @@ public final class GeckoActivity extends Activity {
         if (mobileLayout && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             boolean fullscreen = current != null && current.fullscreen;
             mobileToolbar.setVisibility(fullscreen ? View.GONE : View.VISIBLE);
-            if (dockBackdrop != null) { if (fullscreen) dockBackdrop.pause(); else dockBackdrop.refresh(); }
-            if (current != null && current.bridge != null) current.bridge.setToolbarInset(fullscreen ? 0 : 96);
             root.setBackgroundColor(fullscreen ? Color.BLACK : BACKGROUND);
             if (fullscreen) {
                 root.setPadding(0, 0, 0, 0);
@@ -253,21 +248,24 @@ public final class GeckoActivity extends Activity {
                         | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
     }
 
-    private void updateMobileNavigation() {
-        if (!mobileLayout || mobileToolbar == null) return;
-        mobileToolbar.setNavigation(current != null,
-                current != null && (current.canGoBack || current.opener != null),
-                current != null && current.canGoForward);
-        if (dockBackdrop != null) dockBackdrop.refresh();
-    }
-
-    private void forwardInHistory() {
-        Tab tab = current;
-        if (tab != null && tab.canGoForward && tab.session.isOpen()) {
-            clearFullscreen();
-            inputGeneration++;
-            tab.session.goForward();
-        }
+    private void addMobileButton(int label, Runnable action) {
+        Button button = new Button(this, null, android.R.attr.borderlessButtonStyle);
+        button.setText(label);
+        button.setAllCaps(false);
+        button.setTextSize(14);
+        button.setTextColor(0xffeef4fa);
+        button.setMinWidth(0);
+        button.setMinimumWidth(0);
+        button.setPadding(dp(4), 0, dp(4), 0);
+        button.setEnabled(false);
+        button.setOnClickListener(v -> {
+            if (current != null) {
+                action.run();
+            }
+        });
+        mobileButtons.add(button);
+        mobileToolbar.addView(button, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.MATCH_PARENT, 1));
     }
 
     @Override
@@ -296,21 +294,9 @@ public final class GeckoActivity extends Activity {
         tab.session.setNavigationDelegate(new Navigation(tab));
         tab.session.setContentDelegate(new Content(tab));
         tab.session.setProgressDelegate(new Progress(tab));
-        if (mobileLayout) {
-            tab.session.setCompositorScrollDelegate(new GeckoSession.CompositorScrollDelegate() {
-                @Override public void onScrollChanged(GeckoSession session, GeckoSession.ScrollPositionUpdate position) {
-                    boolean compact = tab.dockScroll.update(position.scrollY,
-                            position.source == GeckoSession.ScrollPositionUpdate.SOURCE_USER_INTERACTION);
-                    if (isCurrent(tab) && !tab.fullscreen) {
-                        mobileToolbar.setCompact(compact, true);
-                        if (dockBackdrop != null) dockBackdrop.refresh();
-                    }
-                }
-            });
-        }
         tab.session.setPromptDelegate(prompts);
         if (navigationExtension != null) {
-            tab.bridge = new GeckoPageBridge(tab.session, navigationExtension, mobileLayout ? 96 : 0);
+            tab.bridge = new GeckoPageBridge(tab.session, navigationExtension);
         }
         attachBlocker(tab);
         return tab;
@@ -356,8 +342,9 @@ public final class GeckoActivity extends Activity {
             inputGeneration++;
         }
         updateErrorPanel();
-        updateMobileNavigation();
-        if (mobileToolbar != null) mobileToolbar.setCompact(tab.dockScroll.isCompact(), false);
+        for (Button button : mobileButtons) {
+            button.setEnabled(true);
+        }
         hideSystemBars();
         if (!tab.failed) {
             browser.requestFocus();
@@ -455,10 +442,7 @@ public final class GeckoActivity extends Activity {
                             case TvSettingsDialog.RELOAD:
                                 reload();
                                 break;
-                            case TvSettingsDialog.CHECK_UPDATES:
-                            updates.check(true);
-                            break;
-                        case TvSettingsDialog.OPEN_BROWSER:
+                            case TvSettingsDialog.OPEN_BROWSER:
                                 openInBrowser(current.url);
                                 break;
                             default:
@@ -649,23 +633,12 @@ public final class GeckoActivity extends Activity {
     @Override
     protected void onPause() {
         pointer.stopMotion();
-        if (updates != null) updates.pause();
-        if (dockBackdrop != null) dockBackdrop.pause();
         super.onPause();
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (updates != null) updates.resume();
-        if (dockBackdrop != null) dockBackdrop.refresh();
     }
 
     @Override
     protected void onDestroy() {
         destroyed = true;
-        if (updates != null) updates.close();
-        if (dockBackdrop != null) dockBackdrop.close();
         if (clearMobileBack != null) {
             clearMobileBack.run();
         }
@@ -709,9 +682,7 @@ public final class GeckoActivity extends Activity {
         GeckoSession.SessionState state;
         String url = HOME;
         boolean pending;
-        final DockScrollState dockScroll = new DockScrollState();
         boolean canGoBack;
-        boolean canGoForward;
         boolean fullscreen;
         boolean failed;
         boolean startedWebPage;
@@ -758,9 +729,6 @@ public final class GeckoActivity extends Activity {
                 List<GeckoSession.PermissionDelegate.ContentPermission> permissions, Boolean hasGesture) {
             if (isHttp(url)) {
                 tab.url = url;
-                tab.dockScroll.reset();
-                if (isCurrent(tab) && mobileToolbar != null) mobileToolbar.setCompact(false, true);
-                if (dockBackdrop != null) dockBackdrop.refresh();
             }
             if (tab.pending && url != null && !"about:blank".equals(url) && tabs.contains(tab)) {
                 if (isCurrent(tab.opener) && session.isOpen()) {
@@ -774,13 +742,6 @@ public final class GeckoActivity extends Activity {
         @Override
         public void onCanGoBack(GeckoSession session, boolean canGoBack) {
             tab.canGoBack = canGoBack;
-            if (isCurrent(tab)) updateMobileNavigation();
-        }
-
-        @Override
-        public void onCanGoForward(GeckoSession session, boolean canGoForward) {
-            tab.canGoForward = canGoForward;
-            if (isCurrent(tab)) updateMobileNavigation();
         }
 
         @Override

@@ -2,7 +2,5 @@
 <resources>
     <bool name="mobile_layout">false</bool>
     <string name="navigate_back">Zurück</string>
-    <string name="check_updates">Nach Updates suchen</string>
-    <string name="navigate_forward">Vorwärts</string>
     <string name="navigate_start">Start</string>
 </resources>

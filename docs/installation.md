@@ -17,9 +17,3 @@ Für die anderen Ausgaben verwende den jeweiligen Dateinamen. `adb shell getprop
 
 [Amazon-Anleitung zur ADB-Verbindung](https://developer.amazon.com/docs/fire-tv/connecting-adb-to-device)
 
-
-## App aktualisieren
-
-Ab Version 1.0.2 erscheint ein Hinweis, wenn auf GitHub eine neuere passende Ausgabe verfügbar ist. Wähle **Später** oder **Installieren**. Für die Installation musst du AniWorld gegebenenfalls in den Geräte-Einstellungen die Installation von Apps erlauben und den Android-Installer bestätigen.
-
-Die bisherige Version 1.0.1 hat noch keine Update-Prüfung. Installiere die erste Version mit dieser Funktion einmal manuell über die bestehende App. App-Ausgabe und Signaturschlüssel müssen übereinstimmen, damit Android das Paket als Update akzeptiert.
