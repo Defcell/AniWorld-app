@@ -1,0 +1,13 @@
+# AniWorld für Android-Handys · armeabi-v7a
+
+![Android · armeabi-v7a](../bilder/android-armeabi-v7a.png)
+
+Die Handy-Ausgabe für Android 15 und neuer mit Unterstützung für armeabi-v7a. Bediene die Website per Touch im Hoch- und Querformat. uBlock Origin ist dauerhaft aktiviert.
+
+- **Benötigt:** Android 15+, Unterstützung für armeabi-v7a.
+- **Grundlage:** GeckoView von Mozilla und originales uBlock Origin.
+- **Datei:** `AniWorld-Android-armeabi-v7a.apk`
+
+Mit Vollbildunterstützung, Zurück und Start. Geräte mit ausschließlicher Unterstützung für `arm64-v8a` benötigen die entsprechende Ausgabe.
+
+[Installieren](../installation.md) · [Alle Ausgaben](../../README.md)
