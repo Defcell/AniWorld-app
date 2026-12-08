@@ -3,6 +3,7 @@
 ![AniWorld App für TV und Android](docs/bilder/banner.png)
 
 [![Version](https://img.shields.io/github/v/release/Defcell/AniWorld-app?include_prereleases&label=Version)](https://github.com/Defcell/AniWorld-app/releases)
+[![GitHub Release-Downloads](https://img.shields.io/github/downloads/Defcell/AniWorld-app/total?label=Downloads&color=2ea44f)](https://github.com/Defcell/AniWorld-app/releases)
 [![Lizenz](https://img.shields.io/github/license/Defcell/AniWorld-app)](LICENSE)
 ![Plattformen](https://img.shields.io/badge/Plattformen-TV%20%26%20Android-1f6feb)
 [![Issues](https://img.shields.io/github/issues/Defcell/AniWorld-app)](https://github.com/Defcell/AniWorld-app/issues)
