@@ -1,0 +1,13 @@
+# AniWorld für Android-Handys · arm64-v8a
+
+![Android · arm64-v8a](../bilder/android-arm64-v8a.png)
+
+Die Handy-Ausgabe für Android 15 und neuer mit Unterstützung für arm64-v8a. Bediene die Website per Touch im Hoch- und Querformat. uBlock Origin ist dauerhaft aktiviert.
+
+- **Benötigt:** Android 15+, Unterstützung für arm64-v8a.
+- **Grundlage:** GeckoView von Mozilla und originales uBlock Origin.
+- **Datei:** `AniWorld-Android-arm64-v8a.apk`
+
+Mit Vollbildunterstützung, Zurück und Start.
+
+[Installieren](../installation.md) · [Alle Ausgaben](../../README.md)
