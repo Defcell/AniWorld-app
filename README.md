@@ -17,7 +17,7 @@ AniWorld auf **Fire TV, Android TV und Android-Handys**. Mit Bedienung per Fernb
 2. Erlaube die Installation aus der verwendeten Quelle und installiere die APK.
 3. Öffne **AniWorld**.
 
-Auf Fire TV und Android TV kannst du die APK auch über ADB installieren. Die [Installationsanleitung](docs/installation.md) erklärt die Schritte und die Auswahl zwischen 32 und 64 Bit.
+Auf Fire TV und Android TV kannst du die APK auch über ADB installieren. Die [Installationsanleitung](docs/installation.md) erklärt die Schritte und die Auswahl der passenden Architektur.
 
 ## Funktionen
 
@@ -32,25 +32,25 @@ Auf Fire TV und Android TV kannst du die APK auch über ADB installieren. Die [I
 
 | Ausgabe | Voraussetzung | Grundlage | APK |
 | --- | --- | --- | --- |
-| [TV · 32 Bit](docs/apps/tv-32bit.md) | Fire OS 7+ oder Android TV 8+, 32-Bit-ARM-Unterstützung | GeckoView und uBlock Origin | `AniWorld-FireTV-32bit.apk` |
-| [TV · 64 Bit](docs/apps/tv-64bit.md) | Fire OS 7+ oder Android TV 8+, 64-Bit-ARM-System | GeckoView und uBlock Origin | `AniWorld-FireTV-64bit.apk` |
+| [TV · armeabi-v7a](docs/apps/tv-armeabi-v7a.md) | Fire OS 7+ oder Android TV 8+, Unterstützung für armeabi-v7a | GeckoView und uBlock Origin | `AniWorld-FireTV-armeabi-v7a.apk` |
+| [TV · arm64-v8a](docs/apps/tv-arm64-v8a.md) | Fire OS 7+ oder Android TV 8+, Unterstützung für arm64-v8a | GeckoView und uBlock Origin | `AniWorld-FireTV-arm64-v8a.apk` |
 | [TV · WebView](docs/apps/tv-webview.md) | Android 6+ oder entsprechendes Fire OS mit System-WebView | System-WebView und EasyList | `AniWorld-WebView.apk` |
-| [Handy · 32 Bit](docs/apps/android-32bit.md) | Android 15+, Unterstützung für 32-Bit-ARM-Apps | GeckoView und uBlock Origin | `AniWorld-Android-32bit.apk` |
-| [Handy · 64 Bit](docs/apps/android-64bit.md) | Android 15+, 64-Bit-ARM-System | GeckoView und uBlock Origin | `AniWorld-Android-64bit.apk` |
+| [Handy · armeabi-v7a](docs/apps/android-armeabi-v7a.md) | Android 15+, Unterstützung für armeabi-v7a | GeckoView und uBlock Origin | `AniWorld-Android-armeabi-v7a.apk` |
+| [Handy · arm64-v8a](docs/apps/android-arm64-v8a.md) | Android 15+, Unterstützung für arm64-v8a | GeckoView und uBlock Origin | `AniWorld-Android-arm64-v8a.apk` |
 
-Ein 64-Bit-Prozessor bedeutet nicht automatisch, dass ein 64-Bit-System installiert ist. Fire-TV-Geräte mit Vega OS unterstützen diese Android-APKs nicht.
+Entscheidend ist die vom Betriebssystem unterstützte ABI. Fire-TV-Geräte mit Vega OS unterstützen diese Android-APKs nicht.
 
 ### TV-Ausgaben
 
-| 32 Bit | 64 Bit | WebView |
+| armeabi-v7a | arm64-v8a | WebView |
 | --- | --- | --- |
-| [![TV · 32 Bit](docs/bilder/tv-32bit.png)](docs/apps/tv-32bit.md) | [![TV · 64 Bit](docs/bilder/tv-64bit.png)](docs/apps/tv-64bit.md) | [![TV · WebView](docs/bilder/tv-webview.png)](docs/apps/tv-webview.md) |
+| [![TV · armeabi-v7a](docs/bilder/tv-armeabi-v7a.png)](docs/apps/tv-armeabi-v7a.md) | [![TV · arm64-v8a](docs/bilder/tv-arm64-v8a.png)](docs/apps/tv-arm64-v8a.md) | [![TV · WebView](docs/bilder/tv-webview.png)](docs/apps/tv-webview.md) |
 
 ### Handy-Ausgaben
 
-| 32 Bit | 64 Bit |
+| armeabi-v7a | arm64-v8a |
 | --- | --- |
-| [![Android · 32 Bit](docs/bilder/android-32bit.png)](docs/apps/android-32bit.md) | [![Android · 64 Bit](docs/bilder/android-64bit.png)](docs/apps/android-64bit.md) |
+| [![Android · armeabi-v7a](docs/bilder/android-armeabi-v7a.png)](docs/apps/android-armeabi-v7a.md) | [![Android · arm64-v8a](docs/bilder/android-arm64-v8a.png)](docs/apps/android-arm64-v8a.md) |
 
 ## Hilfe
 
