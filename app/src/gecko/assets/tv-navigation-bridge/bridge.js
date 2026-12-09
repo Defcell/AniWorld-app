@@ -9,6 +9,7 @@
 
     function run(action, argument) {
         switch (action) {
+            case 'media': return window.AniWorldMedia ? window.AniWorldMedia.command(argument) : false;
             case 'navigate': return navigation.navigate(argument);
             case 'selectionPoint': return navigation.selectionPoint();
             case 'activate': return navigation.activate();

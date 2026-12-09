@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "AniWorld Remote Navigation",
-  "version": "1.2",
+  "version": "1.4",
   "browser_specific_settings": {
     "gecko": {
       "id": "tv-navigation@aniworld.local"
@@ -30,7 +30,8 @@
       "matches": ["*://*/*"],
       "all_frames": true,
       "run_at": "document_start",
-      "js": ["tv-fullscreen.js", "hello-porn-filter.js"]
+      "js": ["tv-fullscreen.js",
+        "tv-media.js", "hello-porn-filter.js"]
     }
   ]
 }

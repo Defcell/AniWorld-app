@@ -33,9 +33,10 @@ android {
         applicationId 'de.aniworld.tv'
         minSdk 23
         targetSdk 34
-        versionCode 8
-        versionName '1.0.2'
+        versionCode 9
+        versionName '1.0.3'
         manifestPlaceholders.updateVariant = 'webview'
+        manifestPlaceholders.pipEnabled = 'false'
         manifestPlaceholders.launchActivity = 'de.aniworld.tv.MainActivity'
         manifestPlaceholders.screenOrientation = 'landscape'
     }
@@ -62,6 +63,7 @@ android {
         }
         mobile32 {
             manifestPlaceholders.updateVariant = 'mobile32'
+            manifestPlaceholders.pipEnabled = 'true'
             dimension 'engine'
             applicationId 'de.aniworld.mobile'
             minSdk 35
@@ -72,6 +74,7 @@ android {
         }
         mobile64 {
             manifestPlaceholders.updateVariant = 'mobile64'
+            manifestPlaceholders.pipEnabled = 'true'
             dimension 'engine'
             applicationId 'de.aniworld.mobile'
             minSdk 35
@@ -127,7 +130,7 @@ androidComponents {
         if (variant.flavorName != 'webview') {
             def assets = tasks.register("generate${variant.name.capitalize()}NavigationAsset",
                     GenerateNavigationAsset) {
-                scripts.from('src/main/assets/tv-navigation.js', 'src/main/assets/tv-fullscreen.js',
+                scripts.from('src/main/assets/tv-navigation.js', 'src/main/assets/tv-fullscreen.js', 'src/main/assets/tv-media.js',
                         'src/main/assets/hello-porn-filter.js')
                 assetsDirectory.set(layout.buildDirectory.dir("generated/bridge/${variant.name}"))
             }

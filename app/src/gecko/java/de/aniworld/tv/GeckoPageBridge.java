@@ -152,6 +152,9 @@ final class GeckoPageBridge implements WebExtension.MessageDelegate, WebExtensio
 
     private static boolean allowedAction(String action, String argument) {
         switch (action) {
+            case "media":
+                return "play".equals(argument) || "pause".equals(argument) || "toggle".equals(argument)
+                        || "backward".equals(argument) || "forward".equals(argument) || "pauseAll".equals(argument);
             case "navigate":
                 return "up".equals(argument) || "down".equals(argument)
                         || "left".equals(argument) || "right".equals(argument);

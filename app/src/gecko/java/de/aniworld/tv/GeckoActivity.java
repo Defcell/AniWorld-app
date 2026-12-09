@@ -1,6 +1,8 @@
 package de.aniworld.tv;
 
 import android.app.Activity;
+import android.app.PictureInPictureParams;
+import android.util.Rational;
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -32,6 +34,8 @@ import org.mozilla.geckoview.GeckoResult;
 import org.mozilla.geckoview.GeckoRuntime;
 import org.mozilla.geckoview.GeckoSession;
 import org.mozilla.geckoview.GeckoView;
+import org.mozilla.geckoview.MediaSession;
+import org.mozilla.geckoview.StorageController;
 import org.mozilla.geckoview.WebExtension;
 import org.mozilla.geckoview.WebRequestError;
 import org.mozilla.geckoview.WebResponse;
@@ -61,7 +65,6 @@ public final class GeckoActivity extends Activity {
     private boolean ready;
     private boolean navigationReady;
     private boolean blockerBusy = true;
-    private boolean blockerEnabled;
     private boolean destroyed;
     private boolean mobileLayout;
     private FrameLayout root;
@@ -69,6 +72,8 @@ public final class GeckoActivity extends Activity {
     private LinearLayout mobileToolbar;
     private final List<Button> mobileButtons = new ArrayList<>();
     private AppUpdates updates;
+    private PlayerTools playerTools;
+    private TextView playerButton;
     private int inputGeneration;
 
     @Override
@@ -78,7 +83,16 @@ public final class GeckoActivity extends Activity {
         restoredState = saved == null ? null : saved.getParcelable(BROWSER_STATE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         buildView();
-        updates = new AppUpdates(this, () -> startup.getVisibility() != View.VISIBLE && (current == null || !current.fullscreen));
+        playerTools = new PlayerTools(this, new PlayerTools.Backend() {
+            @Override public void command(String action) { controlMedia(action); }
+            @Override public void clearBrowserCache(PlayerTools.Completion completion) {
+                if (runtime == null) { completion.done(false); return; }
+                runtime.getStorageController().clearData(StorageController.ClearFlags.ALL_CACHES)
+                        .accept(ignored -> completion.done(true), error -> completion.done(false));
+            }
+            @Override public void pictureInPicture() { enterVideoPictureInPicture(true); }
+        }, mobileLayout);
+        updates = new AppUpdates(this, () -> startup.getVisibility() != View.VISIBLE && (current == null || !current.fullscreen) && !inPictureInPicture());
         hideSystemBars();
         prompts = new GeckoPrompts(this);
         if (mobileLayout && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -109,8 +123,8 @@ public final class GeckoActivity extends Activity {
                 openInitialPage();
             }
         });
-        boolean desired = mobileLayout || getPreferences(MODE_PRIVATE).getBoolean(UBO_SETTING, true);
-        uBlock.initialize(desired).accept(enabled -> initialBlockerResult(enabled, null),
+        getPreferences(MODE_PRIVATE).edit().remove(UBO_SETTING).apply();
+        uBlock.initialize().accept(enabled -> initialBlockerResult(enabled, null),
                 error -> initialBlockerResult(false, error));
     }
 
@@ -119,8 +133,7 @@ public final class GeckoActivity extends Activity {
             return;
         }
         blockerBusy = false;
-        blockerEnabled = enabled;
-        if (error != null) {
+        if (error != null || !enabled) {
             reportBlockerFailure(error);
         }
         openInitialPage();
@@ -156,7 +169,7 @@ public final class GeckoActivity extends Activity {
                     WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
             getWindow().setAttributes(attributes);
             root.setOnApplyWindowInsetsListener((view, insets) -> {
-                boolean fullscreen = current != null && current.fullscreen;
+                boolean fullscreen = (current != null && current.fullscreen) || inPictureInPicture();
                 Insets padding = fullscreen ? Insets.NONE : insets.getInsets(
                         WindowInsets.Type.ime() | WindowInsets.Type.displayCutout()
                                 | WindowInsets.Type.systemBars());
@@ -180,6 +193,7 @@ public final class GeckoActivity extends Activity {
             mobileToolbar.setPadding(dp(6), dp(4), dp(6), dp(4));
             addMobileButton(R.string.navigate_back, () -> onBackPressed());
             addMobileButton(R.string.navigate_start, this::goHome);
+            addMobileButton(R.string.player_tools, () -> { if (playerTools != null) playerTools.show(); });
             page.addView(mobileToolbar, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, dp(56)));
         }
@@ -216,13 +230,27 @@ public final class GeckoActivity extends Activity {
         pointer.setActive(!mobileLayout);
         root.addView(pointer, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        if (mobileLayout) {
+            playerButton = GlassUi.button(this, "⋮", false, () -> { if (playerTools != null) playerTools.show(); });
+            playerButton.setContentDescription(getString(R.string.player_tools));
+            playerButton.setPadding(0, 0, 0, 0);
+            playerButton.setMinHeight(0);
+            FrameLayout.LayoutParams overlay = new FrameLayout.LayoutParams(dp(44), dp(44), Gravity.TOP | Gravity.END);
+            overlay.setMargins(dp(12), dp(12), dp(12), 0);
+            playerButton.setVisibility(View.GONE);
+            root.addView(playerButton, overlay);
+        }
         setContentView(root);
     }
 
     private void hideSystemBars() {
         if (mobileLayout && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            boolean fullscreen = current != null && current.fullscreen;
+            boolean fullscreen = (current != null && current.fullscreen) || inPictureInPicture();
             mobileToolbar.setVisibility(fullscreen ? View.GONE : View.VISIBLE);
+            if (playerButton != null) {
+                playerButton.setVisibility(fullscreen && !inPictureInPicture() ? View.VISIBLE : View.GONE);
+                if (playerButton.getVisibility() == View.VISIBLE) playerButton.bringToFront();
+            }
             root.setBackgroundColor(fullscreen ? Color.BLACK : BACKGROUND);
             if (fullscreen) {
                 root.setPadding(0, 0, 0, 0);
@@ -296,6 +324,7 @@ public final class GeckoActivity extends Activity {
         tab.session.setNavigationDelegate(new Navigation(tab));
         tab.session.setContentDelegate(new Content(tab));
         tab.session.setProgressDelegate(new Progress(tab));
+        tab.session.setMediaSessionDelegate(new MediaListener(tab));
         tab.session.setPromptDelegate(prompts);
         if (navigationExtension != null) {
             tab.bridge = new GeckoPageBridge(tab.session, navigationExtension);
@@ -431,13 +460,13 @@ public final class GeckoActivity extends Activity {
             return;
         }
         String host = current == null ? Uri.parse(HOME).getHost() : Uri.parse(current.url).getHost();
-        TvSettingsDialog.show(this, host, blockerEnabled, R.string.ubo_name,
-                pointer.getSpeed(),
+        TvSettingsDialog.showWithFixedFilter(this, host, pointer.getSpeed(),
                 action -> {
-                    if (action == TvSettingsDialog.TOGGLE_AD_BLOCK) {
-                        toggleBlocker();
-                    } else if (current != null) {
+                    if (current != null) {
                         switch (action) {
+                            case TvSettingsDialog.PLAYER:
+                                playerTools.show();
+                                break;
                             case TvSettingsDialog.HOME:
                                 goHome();
                                 break;
@@ -457,47 +486,87 @@ public final class GeckoActivity extends Activity {
                 }, pointer::setSpeed);
     }
 
-    private void toggleBlocker() {
-        if (blockerBusy) {
-            Toast.makeText(this, R.string.ubo_preparing, Toast.LENGTH_SHORT).show();
+    private void controlMedia(String action) {
+        if ("pauseAll".equals(action)) {
+            for (Tab tab : tabs) {
+                if (tab.media != null) tab.media.pause();
+                if (tab.bridge != null) tab.bridge.call("media", "pauseAll", null);
+            }
             return;
         }
-        boolean desired = !blockerEnabled;
-        blockerBusy = true;
-        uBlock.setEnabled(desired).accept(enabled -> {
-            if (!alive()) {
-                return;
+        Tab tab = current;
+        if (tab == null) return;
+        if (tab.media != null && ("play".equals(action) || "pause".equals(action) || "toggle".equals(action))) {
+            if ("pause".equals(action) || ("toggle".equals(action) && tab.mediaPlaying)) tab.media.pause();
+            else tab.media.play();
+        } else if (tab.bridge != null) {
+            tab.bridge.call("media", action, handled -> {
+                if (alive() && isCurrent(tab) && !Boolean.TRUE.equals(handled))
+                    Toast.makeText(this, R.string.player_no_video, Toast.LENGTH_SHORT).show();
+            });
+        }
+    }
+
+    private boolean inPictureInPicture() {
+        return Build.VERSION.SDK_INT >= 26 && isInPictureInPictureMode();
+    }
+
+    private void enterVideoPictureInPicture(boolean manual) {
+        if (!mobileLayout || Build.VERSION.SDK_INT < 26
+                || !getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_PICTURE_IN_PICTURE)
+                || current == null || !current.fullscreen
+                || current.media == null || inPictureInPicture()) {
+            if (manual) Toast.makeText(this, R.string.player_pip_unavailable, Toast.LENGTH_LONG).show();
+            return;
+        }
+        try {
+            int width = current.videoWidth, height = current.videoHeight;
+            if (width <= 0 || height <= 0 || width / (float) height < 1 / 2.39f || width / (float) height > 2.39f) { width = 16; height = 9; }
+            if (playerTools != null) playerTools.dismiss();
+            if (!enterPictureInPictureMode(new PictureInPictureParams.Builder().setAspectRatio(new Rational(width, height)).build()) && manual)
+                Toast.makeText(this, R.string.player_pip_unavailable, Toast.LENGTH_LONG).show();
+        } catch (IllegalStateException | SecurityException error) {
+            if (manual) Toast.makeText(this, R.string.player_pip_unavailable, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override protected void onUserLeaveHint() {
+        super.onUserLeaveHint();
+        if (current != null && current.mediaPlaying) enterVideoPictureInPicture(false);
+    }
+
+    @Override public void onPictureInPictureModeChanged(boolean active, Configuration configuration) {
+        super.onPictureInPictureModeChanged(active, configuration);
+        hideSystemBars();
+    }
+
+    private final class MediaListener implements MediaSession.Delegate {
+        private final Tab tab;
+        MediaListener(Tab tab) { this.tab = tab; }
+        @Override public void onActivated(GeckoSession session, MediaSession media) { tab.media = media; }
+        @Override public void onDeactivated(GeckoSession session, MediaSession media) {
+            if (tab.media == media) { tab.media = null; tab.mediaPlaying = false; }
+        }
+        @Override public void onPlay(GeckoSession session, MediaSession media) { tab.media = media; tab.mediaPlaying = true; }
+        @Override public void onPause(GeckoSession session, MediaSession media) { tab.mediaPlaying = false; }
+        @Override public void onStop(GeckoSession session, MediaSession media) { tab.mediaPlaying = false; }
+        @Override public void onFullscreen(GeckoSession session, MediaSession media, boolean fullscreen, MediaSession.ElementMetadata element) {
+            if (element != null && element.width > 0 && element.height > 0 && element.width <= 16384 && element.height <= 16384) {
+                tab.videoWidth = (int) element.width; tab.videoHeight = (int) element.height;
             }
-            blockerBusy = false;
-            blockerEnabled = enabled;
-            if (enabled != desired) {
-                reportBlockerFailure(null);
-                return;
-            }
-            getPreferences(MODE_PRIVATE).edit().putBoolean(UBO_SETTING, enabled).apply();
-            for (Tab tab : tabs) {
-                attachBlocker(tab);
-            }
-            if (current != null) {
-                reload();
-            }
-        }, error -> {
-            if (alive()) {
-                blockerBusy = false;
-                reportBlockerFailure(error);
-            }
-        });
+        }
     }
 
     private void reportBlockerFailure(Throwable error) {
         if (error != null) {
-            Log.e("AniWorld", "uBlock Origin could not change state", error);
+            Log.e("AniWorld", "Could not enable the built-in content filter", error);
         }
         Toast.makeText(this, R.string.ubo_unavailable, Toast.LENGTH_LONG).show();
     }
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
+        if (playerTools != null && playerTools.onMediaKey(event)) return true;
         int key = event.getKeyCode();
         boolean down = event.getAction() == KeyEvent.ACTION_DOWN;
         if (key == KeyEvent.KEYCODE_MENU) {
@@ -649,9 +718,16 @@ public final class GeckoActivity extends Activity {
     }
 
     @Override
+    protected void onStop() {
+        if (mobileLayout && !inPictureInPicture() && playerTools != null) controlMedia("pauseAll");
+        super.onStop();
+    }
+
+    @Override
     protected void onDestroy() {
         destroyed = true;
         if (updates != null) updates.close();
+        if (playerTools != null) playerTools.close();
         if (clearMobileBack != null) {
             clearMobileBack.run();
         }
@@ -696,6 +772,9 @@ public final class GeckoActivity extends Activity {
         String url = HOME;
         boolean pending;
         boolean canGoBack;
+        MediaSession media;
+        boolean mediaPlaying;
+        int videoWidth = 16, videoHeight = 9;
         boolean fullscreen;
         boolean failed;
         boolean startedWebPage;

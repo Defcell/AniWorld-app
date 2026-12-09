@@ -20,6 +20,7 @@
             android:banner="@drawable/tv_banner"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize"
             android:exported="true"
+            android:supportsPictureInPicture="${pipEnabled}"
             android:screenOrientation="${screenOrientation}"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>

@@ -5,7 +5,7 @@
 
     const brandHost = /(^|\.)hello[.-]?porn(\.|$)/i;
     const brandPath = /(^|[^a-z0-9])hello[._ -]?porn($|[^a-z0-9])/i;
-    const brandLabel = /^hello[._ -]?porn$/i;
+    const brandLabel = /\bhello[\s._\-\u200b\u200c\u200d\u2060\ufeff]*porn\b/i;
 
     function parseHttp(value, base) {
         if (typeof value !== "string" || !value.trim()) return null;
@@ -45,9 +45,13 @@
 
     if (!global.document || !/^https?:$/.test(global.location.protocol)) return;
 
-    const attributes = ["href", "src", "srcset", "data-src", "data-href", "poster", "action"];
+    const attributes = ["href", "src", "srcset", "data-src", "data-href", "poster", "action", "formaction", "data-url", "data-link", "data-target"];
+    const labels = ["title", "alt", "aria-label", "onclick", "onmousedown", "onpointerdown", "onsubmit"];
     const links = "a,area,button,[role=link]";
-    const candidates = links + ",iframe,img,source,video,audio,script,form,[data-href]";
+    const textContainers = "p,small,span,strong,em,b,i,label,figcaption,li,h1,h2,h3,h4,h5,h6,div";
+    const candidates = links + ",iframe,img,source,video,audio,script,form,[data-href]," + textContainers + "," + labels.map(name => "[" + name + "]").join(",") + ",[data-url],[data-link],[data-target]";
+    const ignoredText = "script,style,noscript,template,textarea,input,[contenteditable=true]";
+    const interactive = "a,button,input,select,textarea,video,audio,iframe,canvas,img,form,nav,main,header,footer,p,div,li,section,article,h1,h2,h3,h4,h5,h6";
     const documents = new WeakSet();
     const frames = new WeakSet();
 
@@ -61,10 +65,30 @@
         }
     }
 
+    function safeTextContainer(element) {
+        return element && element.matches(textContainers) && !element.closest(ignoredText)
+            && brandLabel.test(element.textContent) && !element.querySelector(interactive);
+    }
+
+    function scrubText(node) {
+        if (!node || node.nodeType !== 3 || !brandLabel.test(node.nodeValue || "")) return;
+        const parent = node.parentElement;
+        if (!parent || parent.closest(ignoredText)) return;
+        const container = parent.closest(textContainers);
+        if (safeTextContainer(container)) {
+            removeBrandItem(container);
+        } else {
+            node.nodeValue = node.nodeValue.replace(new RegExp(brandLabel.source, "gi"), "");
+        }
+    }
+
     function inspect(element) {
         if (!element || !element.matches || !element.matches(candidates)) return;
 
-        if (element.matches(links) && brandLabel.test(element.textContent.trim())) {
+        if (element.closest("style,noscript,template,textarea,[contenteditable=true]")) return;
+        if ((element.matches(links) && brandLabel.test(element.textContent))
+                || safeTextContainer(element)
+                || labels.some(name => brandLabel.test(element.getAttribute(name) || ""))) {
             removeBrandItem(element);
             return;
         }
@@ -94,10 +118,23 @@
         }
     }
 
+    function inspectTextParents(element) {
+        for (let node = element, depth = 0; node && depth < 6; node = node.parentElement, depth++) {
+            inspect(node);
+            if (node.matches("a,button,p,div,li,figcaption,h1,h2,h3,h4,h5,h6")) break;
+        }
+    }
+
     function scan(node) {
+        if (node.nodeType === 3) { scrubText(node); return; }
         inspect(node);
         if (node.querySelectorAll) {
             node.querySelectorAll(candidates).forEach(inspect);
+            const owner = node.ownerDocument || node;
+            const walker = owner.createTreeWalker(node, 4);
+            const text = [];
+            while (walker.nextNode()) text.push(walker.currentNode);
+            text.forEach(scrubText);
         }
     }
 
@@ -108,6 +145,12 @@
         scan(document);
         const observer = new MutationObserver(changes => {
             for (const change of changes) {
+                if (change.type === "characterData") {
+                    const parent = change.target.parentElement;
+                    if (parent) inspectTextParents(parent);
+                    scrubText(change.target);
+                    continue;
+                }
                 if (change.type === "attributes") {
                     inspect(change.target);
                     continue;
@@ -115,7 +158,7 @@
 
                 const element = change.target.nodeType === 1
                     ? change.target : change.target.parentElement;
-                if (element) inspect(element.closest(links));
+                if (element) inspectTextParents(element);
                 change.addedNodes.forEach(scan);
             }
         });
@@ -124,7 +167,7 @@
             childList: true,
             characterData: true,
             attributes: true,
-            attributeFilter: attributes
+            attributeFilter: attributes.concat(labels)
         });
     }
 

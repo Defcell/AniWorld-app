@@ -30,6 +30,7 @@ final class TvSettingsDialog {
     static final int RELOAD = 3;
     static final int OPEN_BROWSER = 4;
     static final int CHECK_UPDATES = 5;
+    static final int PLAYER = 6;
 
     private static final int FOREGROUND = 0xfff0f5ff;
     private static final int SECONDARY = 0xffb8c5d9;
@@ -69,6 +70,12 @@ final class TvSettingsDialog {
                 currentSpeed, listener, speedListener).showSettings(false);
     }
 
+    static void showWithFixedFilter(Activity activity, String host,
+            RemotePointer.Speed currentSpeed, ActionListener listener, SpeedListener speedListener) {
+        new TvSettingsDialog(activity, host, true, 0, currentSpeed, listener, speedListener)
+                .showSettings(false);
+    }
+
     private TvSettingsDialog(Activity activity, String host, boolean adBlockEnabled,
             int adBlockLabel, RemotePointer.Speed currentSpeed,
             ActionListener listener, SpeedListener speedListener) {
@@ -98,22 +105,31 @@ final class TvSettingsDialog {
             panel.addView(subtitle);
         }
 
-        Switch adBlock = toggle(adBlockLabel, adBlockEnabled, TOGGLE_AD_BLOCK);
+        Switch adBlock = adBlockLabel == 0 ? null
+                : toggle(adBlockLabel, adBlockEnabled, TOGGLE_AD_BLOCK);
         Button speed = button(activity.getString(R.string.settings_pointer_speed_summary,
                 activity.getString(speedLabel(currentSpeed))), this::showSpeedChoices);
+        Button player = action(R.string.player_tools, PLAYER);
         Button home = action(R.string.home, HOME);
         Button reload = action(R.string.reload, RELOAD);
         Button browser = action(R.string.open_in_browser, OPEN_BROWSER);
         Button updates = action(R.string.check_updates, CHECK_UPDATES);
-        addRow(panel, adBlock, 16);
-        addRow(panel, speed, 6);
+        if (adBlock != null) {
+            addRow(panel, adBlock, 16);
+        }
+        addRow(panel, speed, adBlock == null ? 16 : 6);
+        addRow(panel, player, 6);
         addDivider(panel);
         addRow(panel, home, 0);
         addRow(panel, reload, 6);
         addRow(panel, browser, 6);
         addRow(panel, updates, 6);
-        connectFocus(adBlock, speed, home, reload, browser, updates);
-        showPanel(panel, focusSpeed ? speed : adBlock);
+        if (adBlock == null) {
+            connectFocus(speed, player, home, reload, browser, updates);
+        } else {
+            connectFocus(adBlock, speed, player, home, reload, browser, updates);
+        }
+        showPanel(panel, focusSpeed || adBlock == null ? speed : adBlock);
     }
 
     private void showSpeedChoices() {

@@ -73,13 +73,14 @@ public final class MainActivity extends Activity {
     private int inputGeneration;
     private boolean destroyed;
     private AppUpdates updates;
+    private PlayerTools playerTools;
 
     @Override
     public void onCreate(Bundle state) {
         super.onCreate(state);
         navigationScript = readScript("tv-navigation.js");
         cosmeticScript = readScript("adblock-cosmetic.js");
-        pageFixes = readScript("tv-fullscreen.js") + "\n;" + readScript("hello-porn-filter.js");
+        pageFixes = readScript("tv-fullscreen.js") + "\n;" + readScript("hello-porn-filter.js") + "\n;" + readScript("tv-media.js");
         adBlockEnabled = getPreferences(MODE_PRIVATE).getBoolean(AD_BLOCK_SETTING, true);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
@@ -94,6 +95,16 @@ public final class MainActivity extends Activity {
         cursor.setActive(true);
         root.addView(cursor, fill());
         setContentView(root);
+        playerTools = new PlayerTools(this, new PlayerTools.Backend() {
+            @Override public void command(String action) { controlMedia(action); }
+            @Override public void clearBrowserCache(PlayerTools.Completion completion) {
+                BrowserTab tab = currentTab();
+                if (tab == null || tab.web == null) { completion.done(false); return; }
+                tab.web.clearCache(true);
+                completion.done(true);
+            }
+            @Override public void pictureInPicture() { }
+        }, false);
         updates = new AppUpdates(this, () -> startupScreen.getVisibility() != View.VISIBLE && fullscreenView == null);
         hideSystemBars();
 
@@ -385,6 +396,9 @@ public final class MainActivity extends Activity {
                         case TvSettingsDialog.TOGGLE_AD_BLOCK:
                             toggleAdBlock();
                             break;
+                        case TvSettingsDialog.PLAYER:
+                            playerTools.show();
+                            break;
                         case TvSettingsDialog.HOME:
                             goHome();
                             break;
@@ -401,6 +415,21 @@ public final class MainActivity extends Activity {
                             break;
                     }
                 }, cursor::setSpeed);
+    }
+
+    private void controlMedia(String action) {
+        if ("pauseAll".equals(action)) {
+            for (BrowserTab tab : tabs) if (tab.web != null)
+                tab.web.evaluateJavascript("window.AniWorldMedia && window.AniWorldMedia.command('pauseAll')", null);
+            return;
+        }
+        BrowserTab tab = currentTab();
+        if (tab == null || tab.web == null) return;
+        String argument = org.json.JSONObject.quote(action);
+        tab.web.evaluateJavascript("window.AniWorldMedia && window.AniWorldMedia.command(" + argument + ")", result -> {
+            if (!destroyed && isCurrent(tab) && !"true".equals(result))
+                Toast.makeText(this, R.string.player_no_video, Toast.LENGTH_SHORT).show();
+        });
     }
 
     private void toggleAdBlock() {
@@ -444,6 +473,7 @@ public final class MainActivity extends Activity {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
+        if (playerTools != null && playerTools.onMediaKey(event)) return true;
         int key = event.getKeyCode();
         boolean down = event.getAction() == KeyEvent.ACTION_DOWN;
         if (key == KeyEvent.KEYCODE_MENU) {
@@ -595,6 +625,7 @@ public final class MainActivity extends Activity {
     protected void onDestroy() {
         destroyed = true;
         if (updates != null) updates.close();
+        if (playerTools != null) playerTools.close();
         hideFullscreen();
         deliverFileSelection(null);
         for (BrowserTab tab : tabs) {

@@ -25,7 +25,7 @@ final class UBlockOrigin {
         });
     }
 
-    GeckoResult<Boolean> initialize(boolean enabled) {
+    GeckoResult<Boolean> initialize() {
         return extensions.list().then(available -> {
             installed = null;
             for (WebExtension extension : available) {
@@ -34,24 +34,19 @@ final class UBlockOrigin {
                     break;
                 }
             }
-            return setEnabled(enabled);
+            return enable();
         });
     }
 
-    GeckoResult<Boolean> setEnabled(boolean enabled) {
+    private GeckoResult<Boolean> enable() {
         if (installed == null) {
-            return enabled ? extensions.install(PACKAGE).map(this::recordState)
-                    : GeckoResult.fromValue(false);
+            return extensions.install(PACKAGE).map(this::recordState);
         }
-
-        if (isEnabled(installed) == enabled) {
-            return GeckoResult.fromValue(enabled);
+        if (isEnabled(installed)) {
+            return GeckoResult.fromValue(true);
         }
-        int source = WebExtensionController.EnableSource.USER;
-        GeckoResult<WebExtension> change = enabled
-                ? extensions.enable(installed, source)
-                : extensions.disable(installed, source);
-        return change.map(this::recordState);
+        return extensions.enable(installed, WebExtensionController.EnableSource.USER)
+                .map(this::recordState);
     }
 
     WebExtension extension() {

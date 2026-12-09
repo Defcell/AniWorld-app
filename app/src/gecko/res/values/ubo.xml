@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ubo_name">uBlock Origin</string>
-    <string name="ubo_preparing">uBlock Origin wird gerade vorbereitet.</string>
-    <string name="ubo_unavailable">uBlock Origin konnte gerade nicht umgeschaltet werden.</string>
+    <string name="ubo_unavailable">Der Werbefilter konnte nicht aktiviert werden. Bitte starte die App erneut.</string>
 </resources>
