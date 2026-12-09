@@ -34,6 +34,16 @@ Unter Windows verwende `gradlew.bat`. Die APKs liegen jeweils in `app/build/outp
 
 Die Android-Codeprüfung läuft über die entsprechenden Aufgaben `lintFiretv32Debug`, `lintFiretv64Debug`, `lintWebviewDebug`, `lintMobile32Debug` und `lintMobile64Debug`.
 
+### Größenoptimierte Smartphone-Testversion
+
+Für einen separaten arm64-v8a-Testbuild mit R8-Codeoptimierung und Entfernung ungenutzter Ressourcen:
+
+```sh
+./gradlew -PcompactMobile64=true :app:assembleMobile64Compact :app:lintMobile64Compact
+```
+
+Die APK liegt unter `app/build/outputs/apk/mobile64/compact/`. Der optionale Build verwendet dieselbe App-ID und Version sowie den lokalen Debug-Schlüssel. Die normalen Builds bleiben unverändert. GeckoViews mitgelieferte Regeln schützen die benötigten Java-/JNI-Schnittstellen; Browser-Engine, Codecs und Werbefilter werden beibehalten. Vor einer Veröffentlichung muss die optimierte APK auf einem passenden Gerät getestet werden. Die R8-Zuordnung für Fehlerberichte liegt unter `app/build/outputs/mapping/mobile64Compact/`.
+
 ## Updates
 
 Ab Version 1.0.2 prüft die App veröffentlichte GitHub-Releases. Ein Release benötigt zusätzlich zu den fünf APKs die Datei `AniWorld-update.json`. Sie enthält Versionscode, Paketname, Ausgabe, Mindestversion von Android, Downloadadresse, Dateigröße und SHA-256-Prüfsumme. Der Updater prüft außerdem die APK-Signatur und die in der APK gespeicherte Ausgabe. Alle späteren Updates müssen mit dem bisherigen Schlüssel signiert sein.
