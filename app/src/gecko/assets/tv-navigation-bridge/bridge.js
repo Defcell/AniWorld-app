@@ -6,6 +6,20 @@
         return;
     }
     let connection = null;
+    let sentLanguage = null;
+
+    function publishLanguage() {
+        if (!connection || location.protocol !== 'https:' ||
+                !['aniworld.to', 'www.aniworld.to'].includes(location.hostname)) return;
+        const language = (document.documentElement.lang || '').trim().toLowerCase().split(/[-_]/)[0];
+        if (!['de', 'en'].includes(language) || language === sentLanguage) return;
+        try {
+            connection.postMessage({ type: 'language', language });
+            sentLanguage = language;
+        } catch (error) {
+            // A navigation may disconnect the port before its callback runs.
+        }
+    }
 
     function run(action, argument) {
         switch (action) {
@@ -28,6 +42,7 @@
         }
         const port = browser.runtime.connectNative('tv-navigation');
         connection = port;
+        sentLanguage = null;
         port.onMessage.addListener(message => {
             if (connection !== port || !message || !Number.isSafeInteger(message.id)) {
                 return;
@@ -45,10 +60,14 @@
         port.onDisconnect.addListener(() => {
             if (connection === port) {
                 connection = null;
+                sentLanguage = null;
             }
         });
+        publishLanguage();
     }
 
+    new MutationObserver(publishLanguage).observe(document.documentElement,
+            { attributes: true, attributeFilter: ['lang'] });
     window.addEventListener('pageshow', connect);
     window.addEventListener('pagehide', () => {
         if (connection) {

@@ -27,8 +27,13 @@ final class GeckoPageBridge implements WebExtension.MessageDelegate, WebExtensio
         void onResult(Object value);
     }
 
+    interface LanguageListener {
+        void onLanguage(String language);
+    }
+
     private final GeckoSession session;
     private final WebExtension addon;
+    private final LanguageListener languageListener;
     private final Handler timer = new Handler(Looper.getMainLooper());
     private final Map<Integer, Pending> pending = new HashMap<>();
     private WebExtension.Port currentPort;
@@ -39,9 +44,10 @@ final class GeckoPageBridge implements WebExtension.MessageDelegate, WebExtensio
         return runtime.getWebExtensionController().ensureBuiltIn(LOCATION, ADDON_ID);
     }
 
-    GeckoPageBridge(GeckoSession session, WebExtension addon) {
+    GeckoPageBridge(GeckoSession session, WebExtension addon, LanguageListener languageListener) {
         this.session = session;
         this.addon = addon;
+        this.languageListener = languageListener;
         session.getWebExtensionController().setMessageDelegate(addon, this, NATIVE_APP);
     }
 
@@ -95,6 +101,17 @@ final class GeckoPageBridge implements WebExtension.MessageDelegate, WebExtensio
             return;
         }
         JSONObject reply = (JSONObject) message;
+        if ("language".equals(reply.optString("type"))) {
+            Uri sender = Uri.parse(port.sender.url);
+            String host = sender.getHost();
+            String language = reply.optString("language");
+            if (languageListener != null && "https".equalsIgnoreCase(sender.getScheme())
+                    && ("aniworld.to".equalsIgnoreCase(host) || "www.aniworld.to".equalsIgnoreCase(host))
+                    && ("de".equals(language) || "en".equals(language))) {
+                languageListener.onLanguage(language);
+            }
+            return;
+        }
         int id = reply.optInt("id", 0);
         Pending request = pending.get(id);
         if (request != null) {

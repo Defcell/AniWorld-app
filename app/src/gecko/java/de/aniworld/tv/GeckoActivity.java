@@ -75,12 +75,15 @@ public final class GeckoActivity extends Activity {
     private AppUpdates updates;
     private PlayerTools playerTools;
     private ImageButton pipButton;
+    private String navigationLanguage;
     private int inputGeneration;
 
     @Override
     public void onCreate(Bundle saved) {
         super.onCreate(saved);
         mobileLayout = getResources().getBoolean(R.bool.mobile_layout);
+        navigationLanguage = "en".equals(getPreferences(MODE_PRIVATE)
+                .getString("navigationLanguage", "de")) ? "en" : "de";
         restoredState = saved == null ? null : saved.getParcelable(BROWSER_STATE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         buildView();
@@ -235,7 +238,7 @@ public final class GeckoActivity extends Activity {
         if (mobileLayout) {
             pipButton = new ImageButton(this);
             pipButton.setImageResource(R.drawable.ic_pip);
-            pipButton.setContentDescription(getString(R.string.player_pip));
+            pipButton.setContentDescription(getString(navigationLabel(R.string.player_pip)));
             pipButton.setBackground(null);
             pipButton.setPadding(dp(12), dp(12), dp(12), dp(12));
             pipButton.setScaleType(android.widget.ImageView.ScaleType.CENTER_INSIDE);
@@ -289,7 +292,8 @@ public final class GeckoActivity extends Activity {
 
     private void addMobileButton(int label, Runnable action) {
         Button button = new Button(this, null, android.R.attr.borderlessButtonStyle);
-        button.setText(label);
+        button.setTag(label);
+        button.setText(navigationLabel(label));
         button.setAllCaps(false);
         button.setTextSize(14);
         button.setTextColor(0xffeef4fa);
@@ -305,6 +309,29 @@ public final class GeckoActivity extends Activity {
         mobileButtons.add(button);
         mobileToolbar.addView(button, new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.MATCH_PARENT, 1));
+    }
+
+    private int navigationLabel(int label) {
+        if ("en".equals(navigationLanguage)) {
+            if (label == R.string.navigate_back) return R.string.navigate_back_english;
+            if (label == R.string.navigate_start) return R.string.navigate_start_english;
+            if (label == R.string.player_pip) return R.string.player_pip_english;
+        }
+        return label;
+    }
+
+    private void updateNavigationLanguage(String language) {
+        if (!mobileLayout || !("de".equals(language) || "en".equals(language))) return;
+        if (!language.equals(navigationLanguage)) {
+            navigationLanguage = language;
+            getPreferences(MODE_PRIVATE).edit().putString("navigationLanguage", language).apply();
+        }
+        for (Button button : mobileButtons) {
+            button.setText(navigationLabel((Integer) button.getTag()));
+        }
+        if (pipButton != null) {
+            pipButton.setContentDescription(getString(navigationLabel(R.string.player_pip)));
+        }
     }
 
     @Override
@@ -336,7 +363,10 @@ public final class GeckoActivity extends Activity {
         tab.session.setMediaSessionDelegate(new MediaListener(tab));
         tab.session.setPromptDelegate(prompts);
         if (navigationExtension != null) {
-            tab.bridge = new GeckoPageBridge(tab.session, navigationExtension);
+            tab.bridge = new GeckoPageBridge(tab.session, navigationExtension, mobileLayout ? language -> {
+                tab.language = language;
+                if (isCurrent(tab)) updateNavigationLanguage(language);
+            } : null);
         }
         attachBlocker(tab);
         return tab;
@@ -382,6 +412,7 @@ public final class GeckoActivity extends Activity {
             inputGeneration++;
         }
         updateErrorPanel();
+        if (tab.language != null) updateNavigationLanguage(tab.language);
         for (Button button : mobileButtons) {
             button.setEnabled(true);
         }
@@ -779,6 +810,7 @@ public final class GeckoActivity extends Activity {
         GeckoPageBridge bridge;
         GeckoSession.SessionState state;
         String url = HOME;
+        String language;
         boolean pending;
         boolean canGoBack;
         MediaSession media;
