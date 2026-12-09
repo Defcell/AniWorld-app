@@ -46,7 +46,7 @@ Prüfe die Internetverbindung und starte die App neu. Wähle bei Wiedergabeprobl
 
 ### Ist dies eine offizielle App des AniWorld-Betreibers?
 
-Nein. Dies ist ein unabhängiges, inoffizielles Projekt ohne Verbindung zum Betreiber der AniWorld-Website. Die Releases sind als Testbuilds gekennzeichnet.
+Nein. Dies ist ein unabhängiges, inoffizielles Projekt ohne Verbindung zum Betreiber der AniWorld-Website.
 
 ### Wo sollte ich die APKs herunterladen, und warum fragt Android nach einer Freigabe?
 
