@@ -15,7 +15,6 @@ settings.gradle
 gradle/wrapper/
 gradlew
 gradlew.bat
-tests/
 ```
 
 ## Bauen
