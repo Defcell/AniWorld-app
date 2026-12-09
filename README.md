@@ -9,7 +9,9 @@
 [![Stars](https://img.shields.io/github/stars/Defcell/AniWorld-app)](https://github.com/Defcell/AniWorld-app/stargazers)
 [![Telegram](https://img.shields.io/badge/Telegram-DefceLL-26A5E4?logo=telegram&logoColor=white)](https://t.me/aniworld_app)
 
-AniWorld auf **Fire TV, Android TV und Android-Smartphones**. Mit Bedienung per Fernbedienung oder Touch, Vollbildunterstützung und Werbefilter.
+AniWorld ist eine Anime-Streaming-Plattform. Anime sind dort je nach Titel und Anbieter auf Deutsch oder Englisch verfügbar – mit Synchronisation oder Untertiteln.
+
+Die inoffizielle **AniWorld-App** bringt die Webseite auf **Fire TV, Android TV und Android-Smartphones**. Mit Bedienung per Fernbedienung oder Touch, Vollbildunterstützung und Werbefilter.
 
 [Webseite](https://defcell.github.io/AniWorld-app/) · [Downloads](#downloads) · [Einblicke](#einblicke) · [Installation](#installation) · [Funktionen](#funktionen) · [FAQ](docs/faq.md) · [Hilfe](#hilfe)
 

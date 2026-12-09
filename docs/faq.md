@@ -4,6 +4,10 @@ Antworten zu Installation, Bedienung, Sicherheit und Datenschutz.
 
 ## Installation & Geräte
 
+### Was ist AniWorld?
+
+AniWorld ist eine Anime-Streaming-Plattform. Anime sind dort je nach Titel und Anbieter auf Deutsch oder Englisch verfügbar – mit Synchronisation oder Untertiteln.
+
 ### Ist die AniWorld App kostenlos?
 
 Ja. Alle fünf App-Ausgaben sind kostenlos. Den eigenen App-Code kannst du auf [GitHub](https://github.com/Defcell/AniWorld-app) unter der MIT-Lizenz einsehen und weiterentwickeln.
