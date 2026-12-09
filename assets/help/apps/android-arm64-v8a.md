@@ -1,6 +1,6 @@
 # AniWorld für Android-Smartphones · arm64-v8a
 
-![Android · arm64-v8a](../bilder/android-arm64-v8a.png?v=3)
+![Android · arm64-v8a](../../images/android-arm64-v8a.png?v=3)
 
 Die Smartphone-Ausgabe für Android 15 und neuer mit Unterstützung für arm64-v8a. Bediene die Website per Touch im Hoch- und Querformat. Der Werbefilter ist dauerhaft aktiviert.
 
@@ -16,6 +16,6 @@ Mit Vollbildunterstützung, Zurück und Start.
 
 AniWorld-Website im Browser, im Smartphone-Format.
 
-<a href="../bilder/app-android.png"><img src="../bilder/app-android.png" width="260" alt="Beispielansicht der AniWorld-Website im Smartphone-Format"></a>
+<a href="../../images/app-android.png"><img src="../../images/app-android.png" width="260" alt="Beispielansicht der AniWorld-Website im Smartphone-Format"></a>
 
-[Installieren](../installation.md) · [Alle Ausgaben](../../README.md)
+[Installieren](../installation.md) · [Alle Ausgaben](../../../README.md)

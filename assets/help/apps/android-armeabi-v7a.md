@@ -1,6 +1,6 @@
 # AniWorld für Android-Smartphones · armeabi-v7a
 
-![Android · armeabi-v7a](../bilder/android-armeabi-v7a.png?v=3)
+![Android · armeabi-v7a](../../images/android-armeabi-v7a.png?v=3)
 
 Die Smartphone-Ausgabe für Android 15 und neuer mit Unterstützung für armeabi-v7a. Bediene die Website per Touch im Hoch- und Querformat. Der Werbefilter ist dauerhaft aktiviert.
 
@@ -16,6 +16,6 @@ Mit Vollbildunterstützung, Zurück und Start. Geräte mit ausschließlicher Unt
 
 AniWorld-Website im Browser, im Smartphone-Format.
 
-<a href="../bilder/app-android.png"><img src="../bilder/app-android.png" width="260" alt="Beispielansicht der AniWorld-Website im Smartphone-Format"></a>
+<a href="../../images/app-android.png"><img src="../../images/app-android.png" width="260" alt="Beispielansicht der AniWorld-Website im Smartphone-Format"></a>
 
-[Installieren](../installation.md) · [Alle Ausgaben](../../README.md)
+[Installieren](../installation.md) · [Alle Ausgaben](../../../README.md)

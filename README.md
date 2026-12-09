@@ -1,6 +1,6 @@
 # AniWorld App
 
-![AniWorld App für TV und Android](docs/bilder/banner.png?v=3)
+![AniWorld App für TV und Android](assets/images/banner.png?v=3)
 
 [![Version](https://img.shields.io/github/v/release/Defcell/AniWorld-app?include_prereleases&label=Version)](https://github.com/Defcell/AniWorld-app/releases)
 [![GitHub Release-Downloads](https://img.shields.io/github/downloads/Defcell/AniWorld-app/total?label=Downloads&color=2ea44f)](https://github.com/Defcell/AniWorld-app/releases)
@@ -13,7 +13,7 @@ AniWorld ist eine Anime-Streaming-Plattform. Anime sind dort je nach Titel und A
 
 Die inoffizielle **AniWorld-App** bringt die Webseite auf **Fire TV, Android TV und Android-Smartphones**. Mit Bedienung per Fernbedienung oder Touch, Vollbildunterstützung und Werbefilter.
 
-[Webseite](https://defcell.github.io/AniWorld-app/) · [Downloads](#downloads) · [Einblicke](#einblicke) · [Installation](#installation) · [Funktionen](#funktionen) · [FAQ](docs/faq.md) · [Hilfe](#hilfe)
+[Webseite](https://defcell.github.io/AniWorld-app/) · [Downloads](#downloads) · [Einblicke](#einblicke) · [Installation](#installation) · [Funktionen](#funktionen) · [FAQ](assets/help/faq.md) · [Quellcode](sources) · [Hilfe](#hilfe)
 
 ## Einblicke
 
@@ -22,8 +22,8 @@ Beispielansichten der AniWorld-Website im Browser, im TV- und Smartphone-Format.
 <table>
   <tr><th>TV</th><th>Smartphone</th></tr>
   <tr>
-    <td align="center" valign="middle"><a href="docs/bilder/app-tv.png"><img src="docs/bilder/app-tv.png" width="520" alt="Beispielansicht der AniWorld-Website im TV-Format"></a></td>
-    <td align="center" valign="middle"><a href="docs/bilder/app-android.png"><img src="docs/bilder/app-android.png" width="200" alt="Beispielansicht der AniWorld-Website im Smartphone-Format"></a></td>
+    <td align="center" valign="middle"><a href="assets/images/app-tv.png"><img src="assets/images/app-tv.png" width="520" alt="Beispielansicht der AniWorld-Website im TV-Format"></a></td>
+    <td align="center" valign="middle"><a href="assets/images/app-android.png"><img src="assets/images/app-android.png" width="200" alt="Beispielansicht der AniWorld-Website im Smartphone-Format"></a></td>
   </tr>
 </table>
 
@@ -33,7 +33,7 @@ Beispielansichten der AniWorld-Website im Browser, im TV- und Smartphone-Format.
 2. Erlaube die Installation aus der verwendeten Quelle und installiere die APK.
 3. Öffne **AniWorld**.
 
-Auf Fire TV und Android TV kannst du die APK auch über ADB installieren. Die [Installationsanleitung](docs/installation.md) erklärt die Schritte und die Auswahl der passenden Architektur.
+Auf Fire TV und Android TV kannst du die APK auch über ADB installieren. Die [Installationsanleitung](assets/help/installation.md) erklärt die Schritte und die Auswahl der passenden Architektur.
 
 ## Funktionen
 
@@ -69,22 +69,22 @@ Entscheidend ist die vom Betriebssystem unterstützte ABI. Fire-TV-Geräte mit V
 
 | armeabi-v7a | arm64-v8a | WebView |
 | --- | --- | --- |
-| [![TV · armeabi-v7a](docs/bilder/tv-armeabi-v7a.png?v=3)](docs/apps/tv-armeabi-v7a.md) | [![TV · arm64-v8a](docs/bilder/tv-arm64-v8a.png?v=3)](docs/apps/tv-arm64-v8a.md) | [![TV · WebView](docs/bilder/tv-webview.png?v=3)](docs/apps/tv-webview.md) |
+| [![TV · armeabi-v7a](assets/images/tv-armeabi-v7a.png?v=3)](assets/help/apps/tv-armeabi-v7a.md) | [![TV · arm64-v8a](assets/images/tv-arm64-v8a.png?v=3)](assets/help/apps/tv-arm64-v8a.md) | [![TV · WebView](assets/images/tv-webview.png?v=3)](assets/help/apps/tv-webview.md) |
 
 ### Smartphone-Ausgaben
 
 | armeabi-v7a | arm64-v8a |
 | --- | --- |
-| [![Android · armeabi-v7a](docs/bilder/android-armeabi-v7a.png?v=3)](docs/apps/android-armeabi-v7a.md) | [![Android · arm64-v8a](docs/bilder/android-arm64-v8a.png?v=3)](docs/apps/android-arm64-v8a.md) |
+| [![Android · armeabi-v7a](assets/images/android-armeabi-v7a.png?v=3)](assets/help/apps/android-armeabi-v7a.md) | [![Android · arm64-v8a](assets/images/android-arm64-v8a.png?v=3)](assets/help/apps/android-arm64-v8a.md) |
 
 ## Hilfe
 
 Bei Problemen bitte ein [Issue erstellen](https://github.com/Defcell/AniWorld-app/issues/new/choose) und Gerätemodell, Systemversion sowie die verwendete App-Ausgabe angeben.
 
-[FAQ](docs/faq.md) · [Installation](docs/installation.md) · [Entwicklung](docs/entwicklung.md) · [Drittanbieter und Lizenzen](docs/drittanbieter.md)
+[FAQ](assets/help/faq.md) · [Installation](assets/help/installation.md) · [Drittanbieter und Lizenzen](assets/help/drittanbieter.md)
 
 Die App ist ein inoffizieller Client für die Live-Website. Internetverbindung erforderlich. Die Verfügbarkeit von Seiten und Videos hängt von externen Anbietern und dem Gerät ab.
 
 ## Lizenz
 
-Der eigene App-Code steht unter der [MIT-Lizenz](LICENSE). Für eingebundene Komponenten und fremde Grafiken gelten die jeweiligen [Drittanbieterhinweise](docs/drittanbieter.md).
+Der eigene App-Code steht unter der [MIT-Lizenz](LICENSE). Für eingebundene Komponenten und fremde Grafiken gelten die jeweiligen [Drittanbieterhinweise](assets/help/drittanbieter.md).

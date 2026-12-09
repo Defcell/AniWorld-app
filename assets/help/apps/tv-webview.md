@@ -1,6 +1,6 @@
 # AniWorld für TV · WebView
 
-![TV · WebView](../bilder/tv-webview.png?v=3)
+![TV · WebView](../../images/tv-webview.png?v=3)
 
 Die besonders kleine TV-Ausgabe verwendet den bereits vorhandenen Browser des Systems. Du bedienst sie mit der Fernbedienung und einem dauerhaft aktiven Mauszeiger mit drei Geschwindigkeiten.
 
@@ -16,6 +16,6 @@ Eine APK für unterstützte Geräte mit armeabi-v7a oder arm64-v8a. Mit Vollbild
 
 AniWorld-Website im Browser, im TV-Format.
 
-![Beispielansicht der AniWorld-Website im TV-Format](../bilder/app-tv.png)
+![Beispielansicht der AniWorld-Website im TV-Format](../../images/app-tv.png)
 
-[Installieren](../installation.md) · [Alle Ausgaben](../../README.md)
+[Installieren](../installation.md) · [Alle Ausgaben](../../../README.md)

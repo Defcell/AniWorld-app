@@ -1,6 +1,6 @@
 # AniWorld für Fire TV und Android TV · arm64-v8a
 
-![TV · arm64-v8a](../bilder/tv-arm64-v8a.png?v=3)
+![TV · arm64-v8a](../../images/tv-arm64-v8a.png?v=3)
 
 Die TV-Ausgabe für Geräte mit Unterstützung für arm64-v8a. Steuere die Website mit der Fernbedienung und einem dauerhaft aktiven Mauszeiger. Seine Geschwindigkeit ist in drei Stufen einstellbar. Ein Werbefilter ist integriert.
 
@@ -16,6 +16,6 @@ Mit Vollbildunterstützung. Das Betriebssystem muss `arm64-v8a` unterstützen.
 
 AniWorld-Website im Browser, im TV-Format.
 
-![Beispielansicht der AniWorld-Website im TV-Format](../bilder/app-tv.png)
+![Beispielansicht der AniWorld-Website im TV-Format](../../images/app-tv.png)
 
-[Installieren](../installation.md) · [Alle Ausgaben](../../README.md)
+[Installieren](../installation.md) · [Alle Ausgaben](../../../README.md)

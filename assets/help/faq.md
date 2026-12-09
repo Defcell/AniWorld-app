@@ -18,7 +18,7 @@ Die Firefox-TV-Ausgaben benötigen Fire OS 7+ oder Android TV 8+. Die WebView-TV
 
 ### Welche APK brauche ich?
 
-Wähle zuerst TV oder Smartphone und dann die vom Betriebssystem unterstützte Architektur: `armeabi-v7a` oder `arm64-v8a`. Die WebView-TV-Ausgabe verwendet eine APK für beide ARM-Architekturen. Die [Downloadübersicht](https://defcell.github.io/AniWorld-app/#downloads) und die [Installationsanleitung](https://github.com/Defcell/AniWorld-app/blob/main/docs/installation.md) helfen bei der Auswahl.
+Wähle zuerst TV oder Smartphone und dann die vom Betriebssystem unterstützte Architektur: `armeabi-v7a` oder `arm64-v8a`. Die WebView-TV-Ausgabe verwendet eine APK für beide ARM-Architekturen. Die [Downloadübersicht](https://defcell.github.io/AniWorld-app/#downloads) und die [Installationsanleitung](https://github.com/Defcell/AniWorld-app/blob/main/assets/help/installation.md) helfen bei der Auswahl.
 
 ### Wie installiere ich die App auf Fire TV mit Downloader?
 
@@ -78,4 +78,4 @@ Werbefilter reduzieren Werbung und blockieren bestimmte Werbeaufrufe. Sie unters
 
 Melde Fehler über ein [GitHub-Issue](https://github.com/Defcell/AniWorld-app/issues/new/choose). Nenne Gerät, Systemversion, App-Ausgabe und eine kurze Fehlerbeschreibung. Neuigkeiten findest du im [Telegram-Kanal](https://t.me/aniworld_app).
 
-[Projektübersicht](../README.md) · [Installation](installation.md)
+[Projektübersicht](../../README.md) · [Installation](installation.md)
