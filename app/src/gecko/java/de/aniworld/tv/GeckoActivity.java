@@ -23,6 +23,7 @@ import android.view.WindowInsetsController;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -73,7 +74,7 @@ public final class GeckoActivity extends Activity {
     private final List<Button> mobileButtons = new ArrayList<>();
     private AppUpdates updates;
     private PlayerTools playerTools;
-    private TextView playerButton;
+    private ImageButton pipButton;
     private int inputGeneration;
 
     @Override
@@ -83,15 +84,17 @@ public final class GeckoActivity extends Activity {
         restoredState = saved == null ? null : saved.getParcelable(BROWSER_STATE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         buildView();
-        playerTools = new PlayerTools(this, new PlayerTools.Backend() {
-            @Override public void command(String action) { controlMedia(action); }
-            @Override public void clearBrowserCache(PlayerTools.Completion completion) {
-                if (runtime == null) { completion.done(false); return; }
-                runtime.getStorageController().clearData(StorageController.ClearFlags.ALL_CACHES)
-                        .accept(ignored -> completion.done(true), error -> completion.done(false));
-            }
-            @Override public void pictureInPicture() { enterVideoPictureInPicture(true); }
-        }, mobileLayout);
+        if (!mobileLayout) {
+            playerTools = new PlayerTools(this, new PlayerTools.Backend() {
+                @Override public void command(String action) { controlMedia(action); }
+                @Override public void clearBrowserCache(PlayerTools.Completion completion) {
+                    if (runtime == null) { completion.done(false); return; }
+                    runtime.getStorageController().clearData(StorageController.ClearFlags.ALL_CACHES)
+                            .accept(ignored -> completion.done(true), error -> completion.done(false));
+                }
+                @Override public void pictureInPicture() { enterVideoPictureInPicture(true); }
+            }, false);
+        }
         updates = new AppUpdates(this, () -> startup.getVisibility() != View.VISIBLE && (current == null || !current.fullscreen) && !inPictureInPicture());
         hideSystemBars();
         prompts = new GeckoPrompts(this);
@@ -193,7 +196,6 @@ public final class GeckoActivity extends Activity {
             mobileToolbar.setPadding(dp(6), dp(4), dp(6), dp(4));
             addMobileButton(R.string.navigate_back, () -> onBackPressed());
             addMobileButton(R.string.navigate_start, this::goHome);
-            addMobileButton(R.string.player_tools, () -> { if (playerTools != null) playerTools.show(); });
             page.addView(mobileToolbar, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, dp(56)));
         }
@@ -231,14 +233,21 @@ public final class GeckoActivity extends Activity {
         root.addView(pointer, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         if (mobileLayout) {
-            playerButton = GlassUi.button(this, "⋮", false, () -> { if (playerTools != null) playerTools.show(); });
-            playerButton.setContentDescription(getString(R.string.player_tools));
-            playerButton.setPadding(0, 0, 0, 0);
-            playerButton.setMinHeight(0);
-            FrameLayout.LayoutParams overlay = new FrameLayout.LayoutParams(dp(44), dp(44), Gravity.TOP | Gravity.END);
+            pipButton = new ImageButton(this);
+            pipButton.setImageResource(R.drawable.ic_pip);
+            pipButton.setContentDescription(getString(R.string.player_pip));
+            pipButton.setBackground(null);
+            pipButton.setPadding(dp(12), dp(12), dp(12), dp(12));
+            pipButton.setScaleType(android.widget.ImageView.ScaleType.CENTER_INSIDE);
+            pipButton.setImageTintList(new android.content.res.ColorStateList(
+                    new int[][]{new int[]{android.R.attr.state_pressed}, new int[]{android.R.attr.state_focused}, new int[0]},
+                    new int[]{0xffffffff, 0xccffffff, 0x55ffffff}));
+            pipButton.setDefaultFocusHighlightEnabled(false);
+            pipButton.setOnClickListener(view -> enterVideoPictureInPicture(true));
+            FrameLayout.LayoutParams overlay = new FrameLayout.LayoutParams(dp(48), dp(48), Gravity.TOP | Gravity.END);
             overlay.setMargins(dp(12), dp(12), dp(12), 0);
-            playerButton.setVisibility(View.GONE);
-            root.addView(playerButton, overlay);
+            pipButton.setVisibility(View.GONE);
+            root.addView(pipButton, overlay);
         }
         setContentView(root);
     }
@@ -247,9 +256,9 @@ public final class GeckoActivity extends Activity {
         if (mobileLayout && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             boolean fullscreen = (current != null && current.fullscreen) || inPictureInPicture();
             mobileToolbar.setVisibility(fullscreen ? View.GONE : View.VISIBLE);
-            if (playerButton != null) {
-                playerButton.setVisibility(fullscreen && !inPictureInPicture() ? View.VISIBLE : View.GONE);
-                if (playerButton.getVisibility() == View.VISIBLE) playerButton.bringToFront();
+            if (pipButton != null) {
+                pipButton.setVisibility(fullscreen && !inPictureInPicture() ? View.VISIBLE : View.GONE);
+                if (pipButton.getVisibility() == View.VISIBLE) pipButton.bringToFront();
             }
             root.setBackgroundColor(fullscreen ? Color.BLACK : BACKGROUND);
             if (fullscreen) {
@@ -719,7 +728,7 @@ public final class GeckoActivity extends Activity {
 
     @Override
     protected void onStop() {
-        if (mobileLayout && !inPictureInPicture() && playerTools != null) controlMedia("pauseAll");
+        if (mobileLayout && !inPictureInPicture()) controlMedia("pauseAll");
         super.onStop();
     }
 
