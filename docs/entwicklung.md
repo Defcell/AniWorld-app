@@ -34,7 +34,7 @@ Unter Windows verwende `gradlew.bat`. Die APKs liegen jeweils in `app/build/outp
 
 Die Android-Codeprüfung läuft über die entsprechenden Aufgaben `lintFiretv32Debug`, `lintFiretv64Debug`, `lintWebviewDebug`, `lintMobile32Debug` und `lintMobile64Debug`.
 
-### Größenoptimierte Smartphone-Testversion
+### Größenoptimierte Testversionen
 
 Für einen separaten arm64-v8a-Testbuild mit R8-Codeoptimierung und Entfernung ungenutzter Ressourcen:
 
@@ -42,7 +42,19 @@ Für einen separaten arm64-v8a-Testbuild mit R8-Codeoptimierung und Entfernung u
 ./gradlew -PcompactMobile64=true :app:assembleMobile64Compact :app:lintMobile64Compact
 ```
 
-Die APK liegt unter `app/build/outputs/apk/mobile64/compact/`. Der optionale Build verwendet dieselbe App-ID und Version sowie den lokalen Debug-Schlüssel. Die normalen Builds bleiben unverändert. GeckoViews mitgelieferte Regeln schützen die benötigten Java-/JNI-Schnittstellen; Browser-Engine, Codecs und Werbefilter werden beibehalten. Vor einer Veröffentlichung muss die optimierte APK auf einem passenden Gerät getestet werden. Die R8-Zuordnung für Fehlerberichte liegt unter `app/build/outputs/mapping/mobile64Compact/`.
+Mit `-PcompactApps=true` werden optimierte Testbuilds für alle fünf Ausgaben verfügbar:
+
+```sh
+./gradlew -PcompactApps=true :app:assembleFiretv32Compact :app:lintFiretv32Compact
+./gradlew -PcompactApps=true :app:assembleFiretv64Compact :app:lintFiretv64Compact
+./gradlew -PcompactApps=true :app:assembleWebviewCompact :app:lintWebviewCompact
+./gradlew -PcompactApps=true :app:assembleMobile32Compact :app:lintMobile32Compact
+./gradlew -PcompactApps=true :app:assembleMobile64Compact :app:lintMobile64Compact
+```
+
+Die APKs liegen jeweils unter `app/build/outputs/apk/VARIANTE/compact/`. Die optionalen Builds verwenden dieselbe App-ID und Version sowie den lokalen Debug-Schlüssel. Die normalen Builds bleiben unverändert. GeckoViews mitgelieferte Regeln schützen die benötigten Java-/JNI-Schnittstellen; Browser-Engine, Codecs und Werbefilter werden beibehalten. Vor einer Veröffentlichung müssen die optimierten APKs auf passenden Geräten getestet werden. Die R8-Zuordnungen für Fehlerberichte liegen unter `app/build/outputs/mapping/VARIANTECompact/`.
+
+Weitere Testbuilds und die spätere Veröffentlichung benötigen einen höheren `versionCode`, damit sie auch über bereits installierte Testversionen aktualisiert werden können. Der sichtbare `versionName` kann dabei gleich bleiben.
 
 ## Updates
 
