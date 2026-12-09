@@ -77,6 +77,16 @@ final class GeckoPageBridge implements WebExtension.MessageDelegate, WebExtensio
         currentPort.postMessage(command);
     }
 
+    void requestLanguage() {
+        WebExtension.Port port = currentPort;
+        if (languageListener == null || port == null || !isAniWorldPage(port.sender.url)) return;
+        call("language", null, value -> {
+            if (port == currentPort && ("de".equals(value) || "en".equals(value))) {
+                languageListener.onLanguage((String) value);
+            }
+        });
+    }
+
     @Override
     public void onConnect(WebExtension.Port port) {
         if (closed || !NATIVE_APP.equals(port.name) || port.sender.session != session
@@ -93,6 +103,7 @@ final class GeckoPageBridge implements WebExtension.MessageDelegate, WebExtensio
             previous.disconnect();
             finishPending(true);
         }
+        timer.postDelayed(() -> { if (!closed && port == currentPort) requestLanguage(); }, 250);
     }
 
     @Override
@@ -116,7 +127,8 @@ final class GeckoPageBridge implements WebExtension.MessageDelegate, WebExtensio
         Pending request = pending.get(id);
         if (request != null) {
             Object value = reply.opt("value");
-            boolean matchingType = "selectionPoint".equals(request.action)
+            boolean matchingType = "language".equals(request.action) ? value instanceof String
+                    : "selectionPoint".equals(request.action)
                     ? value instanceof JSONObject : value instanceof Boolean;
             complete(id, matchingType ? value : null);
         }
@@ -167,6 +179,14 @@ final class GeckoPageBridge implements WebExtension.MessageDelegate, WebExtensio
         return "https".equalsIgnoreCase(scheme) || "http".equalsIgnoreCase(scheme);
     }
 
+    private static boolean isAniWorldPage(String url) {
+        if (url == null) return false;
+        Uri uri = Uri.parse(url);
+        return "https".equalsIgnoreCase(uri.getScheme())
+                && ("aniworld.to".equalsIgnoreCase(uri.getHost())
+                || "www.aniworld.to".equalsIgnoreCase(uri.getHost()));
+    }
+
     private static boolean allowedAction(String action, String argument) {
         switch (action) {
             case "media":
@@ -176,6 +196,7 @@ final class GeckoPageBridge implements WebExtension.MessageDelegate, WebExtensio
                 return "up".equals(argument) || "down".equals(argument)
                         || "left".equals(argument) || "right".equals(argument);
             case "selectionPoint":
+            case "language":
             case "activate":
             case "isEditing":
             case "dismiss":

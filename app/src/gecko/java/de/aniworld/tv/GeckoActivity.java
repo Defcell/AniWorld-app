@@ -322,6 +322,7 @@ public final class GeckoActivity extends Activity {
 
     private void updateNavigationLanguage(String language) {
         if (!mobileLayout || !("de".equals(language) || "en".equals(language))) return;
+        if (language.equals(navigationLanguage)) return;
         if (!language.equals(navigationLanguage)) {
             navigationLanguage = language;
             getPreferences(MODE_PRIVATE).edit().putString("navigationLanguage", language).apply();
@@ -755,6 +756,9 @@ public final class GeckoActivity extends Activity {
     protected void onResume() {
         super.onResume();
         if (updates != null) updates.resume();
+        if (mobileLayout && root != null) root.postDelayed(() -> {
+            if (alive() && current != null && current.bridge != null) current.bridge.requestLanguage();
+        }, 500);
     }
 
     @Override
@@ -838,6 +842,20 @@ public final class GeckoActivity extends Activity {
             if (!canNavigate(request.uri)
                     || (request.target == TARGET_WINDOW_NEW && !request.hasUserGesture)) {
                 return GeckoResult.deny();
+            }
+            if (mobileLayout && request.target != TARGET_WINDOW_NEW) {
+                Uri uri = Uri.parse(request.uri);
+                if ("https".equalsIgnoreCase(uri.getScheme())
+                        && ("aniworld.to".equalsIgnoreCase(uri.getHost())
+                        || "www.aniworld.to".equalsIgnoreCase(uri.getHost()))) {
+                    String path = uri.getPath();
+                    String language = "/locale/en".equals(path) || "/locale/en/".equals(path) ? "en"
+                            : "/locale/de".equals(path) || "/locale/de/".equals(path) ? "de" : null;
+                    if (language != null) {
+                        tab.language = language;
+                        if (isCurrent(tab)) updateNavigationLanguage(language);
+                    }
+                }
             }
             return null;
         }
@@ -962,6 +980,7 @@ public final class GeckoActivity extends Activity {
                 updateErrorPanel();
                 if (success && tab.startedWebPage) {
                     startup.finish(true);
+                    if (mobileLayout && tab.bridge != null) tab.bridge.requestLanguage();
                 }
             }
         }
