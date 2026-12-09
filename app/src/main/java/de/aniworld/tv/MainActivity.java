@@ -419,17 +419,36 @@ public final class MainActivity extends Activity {
 
     private void controlMedia(String action) {
         if ("pauseAll".equals(action)) {
-            for (BrowserTab tab : tabs) if (tab.web != null)
+            for (BrowserTab tab : tabs) if (tab.web != null) {
                 tab.web.evaluateJavascript("window.AniWorldMedia && window.AniWorldMedia.command('pauseAll')", null);
+                nativeMediaKey(tab.web, "pause");
+            }
             return;
         }
         BrowserTab tab = currentTab();
         if (tab == null || tab.web == null) return;
         String argument = org.json.JSONObject.quote(action);
         tab.web.evaluateJavascript("window.AniWorldMedia && window.AniWorldMedia.command(" + argument + ")", result -> {
-            if (!destroyed && isCurrent(tab) && !"true".equals(result))
+            if (!destroyed && isCurrent(tab) && !"true".equals(result)
+                    && !nativeMediaKey(tab.web, action))
                 Toast.makeText(this, R.string.player_no_video, Toast.LENGTH_SHORT).show();
         });
+    }
+
+    private boolean nativeMediaKey(WebView web, String action) {
+        if (web == null) return false;
+        int key;
+        switch (action) {
+            case "play": key = KeyEvent.KEYCODE_MEDIA_PLAY; break;
+            case "pause": key = KeyEvent.KEYCODE_MEDIA_PAUSE; break;
+            case "toggle": key = KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE; break;
+            case "backward": key = KeyEvent.KEYCODE_MEDIA_REWIND; break;
+            case "forward": key = KeyEvent.KEYCODE_MEDIA_FAST_FORWARD; break;
+            default: return false;
+        }
+        boolean handled = web.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, key));
+        web.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, key));
+        return handled;
     }
 
     private void toggleAdBlock() {
